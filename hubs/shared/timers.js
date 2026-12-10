@@ -24,7 +24,11 @@ const BASE=me.replace(/hubs\/shared\/timers\.js(\?.*)?$/,"");
 const HOST=/^([^.]+)\.github\.io$/i.exec(location.hostname);
 const NAME=HOST?HOST[1].toLowerCase():"";
 const FILE="settings/"+(NAME||"my")+"-timers.js";
-if(NAME&&document.readyState==="loading")document.write('<script src="'+BASE+FILE+"?v="+Math.floor(Date.now()/60000)+'" onerror="this.remove()"><\/script>');
+/* "main" (cap136.github.io/VisualsStudio) is the original: its published timers are what "Start fresh" goes back to in every copy, and what a new classroom-pack copy starts with */
+const MAIN_BASE="https://cap136.github.io/VisualsStudio/";
+if(NAME&&document.readyState==="loading"){const v="?v="+Math.floor(Date.now()/60000),pk=(window.VS&&VS.pack&&VS.pack())||"classroom";
+ if(BASE.toLowerCase()!==MAIN_BASE.toLowerCase()&&pk==="classroom")document.write('<script src="'+MAIN_BASE+FILE+v+'" onerror="this.remove()"><\/script><script>window.VS_MAIN_TIMERS=Array.isArray(window.TD_TIMERS)?window.TD_TIMERS:null<\/script>');
+ document.write('<script src="'+BASE+FILE+v+'" onerror="this.remove()"><\/script>')}
 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const jget=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
