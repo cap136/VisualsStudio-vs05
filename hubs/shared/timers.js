@@ -283,7 +283,7 @@ const BANK_H=[
 ];
 const BANK=(PACK==="farm"?BANK_F:BANK_C).concat(window.VS&&VS.holiday&&VS.holiday()?BANK_H:[]);
 /* makes a timer from a bank item */
-function fromBank(b){const p=JSON.parse(JSON.stringify(b));delete p.g;p.id=uid();p.opts=p.opts||{};return p}
+function fromBank(b){const p=JSON.parse(JSON.stringify(b));delete p.g;p.id=uid();p.bk=b.name;p.opts=p.opts||{};return p}
 function presets(){const l=jget("td:timerPresets",null);if(Array.isArray(l)){l.forEach(t=>{if(t&&/^\d+(\.\d+)?-minute timer$/i.test(t.name||""))t.name="Timer"});return l}if(Array.isArray(window.TD_TIMERS))return JSON.parse(JSON.stringify(window.TD_TIMERS));return JSON.parse(JSON.stringify(STARTERS))}
 function savePresets(l){const ok=jset("td:timerPresets",l);publishSoon();return ok}
 function find(id){return presets().find(p=>p.id===id)||null}

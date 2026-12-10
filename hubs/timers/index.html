@@ -12,7 +12,7 @@
 <script src="../shared/themes.js?v=sync16"></script>
 <script src="../../pics.js?v=sync16"></script>
 <script src="../shared/daywheel.js?v=sync16"></script>
-<script src="../shared/timers.js?v=sync16"></script>
+<script src="../shared/timers.js?v=fresh1"></script>
 <script src="../shared/lock.js?v=lock1"></script>
 <style>
 /* Visuals Studio (was Timer Studio): build visual timers and routines once, use them everywhere.
@@ -344,7 +344,7 @@ function drawList(){
  $("#listTg").hidden=!folds.size||!!q;
  const L2=$("#list");
  L2.querySelectorAll("[data-fold]").forEach(b=>b.onclick=()=>{if(q)return;const k=b.dataset.fold;folds.has(k)?folds.delete(k):folds.add(k);saveFolds();drawList()});
- L2.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{cur=b.dataset.id;drawAll();if(innerWidth<760)$(".pv").scrollIntoView({behavior:"smooth"})});
+ L2.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{if(b.dataset.id===cur){startFresh();return}cur=b.dataset.id;drawAll();if(innerWidth<760)$(".pv").scrollIntoView({behavior:"smooth"})});
  L2.querySelectorAll("[data-try]").forEach(b=>b.onclick=()=>{const t=T.fromBank(T.BANK[+b.dataset.try]);if(!live)live=T.mount($("#stage"),t);else live.set(t);$("#pvName").textContent="Trying: "+t.name;if(innerWidth<760)$(".pv").scrollIntoView({behavior:"smooth"})});
  L2.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const t=T.fromBank(T.BANK[+b.dataset.add]);L.push(t);autoTag(t);cur=t.id;folds.add("m:"+t.source);saveFolds();save();edTab="what";drawAll()});
  L2.querySelectorAll("[data-addall]").forEach(b=>b.onclick=()=>{const g=b.dataset.addall;BK.filter(x=>x.g===g&&hit(x.name)).forEach(x=>{if(!have.has(x.name)){const t=T.fromBank(x);L.push(t);autoTag(t);folds.add("m:"+t.source)}});saveFolds();save();drawList()});
@@ -862,6 +862,9 @@ applyLook();$("#setBtn").onclick=()=>setMode(curMode==="set"?(modeOf(VSS.pages.f
 {const f=VSS.pages.find(p=>p.show&&modeOf(p));if(f&&f.id!=="vis")setMode(modeOf(f))}
 if(q.get("tab")==="choice")setMode("cb");if(["bottle","sensory"].includes(q.get("tab")))setMode("pg:sb");if(q.get("tab")==="aac")setMode("pg:aac");
 
+/* Start fresh: tap the visual that's already open → back to how it started (keeps its spot, folder tags and links) */
+function freshOf(p){const S=(Array.isArray(window.TD_TIMERS)?window.TD_TIMERS:[]).concat(T.STARTERS||[]);const st=S.find(x=>x.id===p.id);if(st)return JSON.parse(JSON.stringify(st));const bk=(T.BANK||[]).find(x=>x.name===(p.bk||p.name));if(bk){const c=T.fromBank(bk);c.id=p.id;return c}return{id:p.id,name:"New timer",emoji:"⏱️",source:"manual",min:5,label:"",pic:"⏱️",style:"wedge",opts:{}}}
+function startFresh(){if(document.body.classList.contains("lock"))return;const p=P();if(!p)return;const f=freshOf(p);if(p.tags)f.tags=p.tags;const sk=x=>{const c=Object.assign({},x);delete c.tags;delete c.bk;delete c.id;return JSON.stringify(c)};if(sk(f)===sk(p))return;const i=L.indexOf(p);if(!confirm(`Start fresh?\n\nThis puts "${p.name||"this visual"}" back to how it started and removes all the changes you made to it. Your other visuals stay as they are.`))return;if(i<0)return;L[i]=f;save();if(live&&live.set)live.set(f);drawAll()}
 function drawAll(){drawList();drawEd();$("#pvName").textContent=P()?P().name||"Preview":"Preview";if(P()){if(!live)live=T.mount($("#stage"),P());else live.set(P())}else $("#stage").innerHTML="";updLinks()}
 drawAll();pubNote();
 })();
