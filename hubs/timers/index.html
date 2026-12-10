@@ -855,7 +855,7 @@ function drawSettings(){const S=VSS,t=VS.terms();
  B.querySelector("#sReset").onclick=()=>{VS.reset();VSS=VS.get();pinOK=false;setMsg="Back to this site's settings.";applyLook();drawSettings()}}
 function confirmSwap(){return window.confirm("Replace the timers in your list with the starter set? Timers you made will be removed from this list.")}
 function setMode(m){if(m==="set"&&false)return;curMode=m;const B=document.body;B.classList.toggle("cbmode",m==="cb");B.classList.toggle("btmode",m==="bt");B.classList.toggle("pgmode",m.startsWith("pg:"));B.classList.toggle("setmode",m==="set");
- if(m==="bt"&&!$("#btBox iframe"))$("#btBox").innerHTML=`<iframe src="../bottle/?embed=1&v=farm15" title="Sensory bottle builder" allow="fullscreen; accelerometer; gyroscope" allowfullscreen></iframe>`;
+ if(m==="bt"&&!$("#btBox iframe"))$("#btBox").innerHTML=`<iframe src="../bottle/?embed=1&v=farm16" title="Sensory bottle builder" allow="fullscreen; accelerometer; gyroscope" allowfullscreen></iframe>`;
  if(m.startsWith("pg:"))drawPage(m.slice(3));if(m==="set")drawSettings();
  document.querySelectorAll("#modes [data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===m));$("#setBtn").setAttribute("aria-pressed",m==="set");if(m==="cb")cbDraw()}
 applyLook();$("#setBtn").onclick=()=>setMode(curMode==="set"?(modeOf(VSS.pages.find(p=>p.show&&modeOf(p))||{id:"vis"})):"set");

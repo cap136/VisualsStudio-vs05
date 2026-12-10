@@ -63,7 +63,7 @@ input[type=text]{font:inherit;border:2px solid var(--line);border-radius:10px;pa
 <script src="../shared/vsset.js?v=sync16"></script>
 <script src="../shared/album.js?v=sync16" data-tdalbum="1"></script>
 <script src="../shared/themes.js?v=sync16"></script>
-<script src="../shared/sensory.js?v=lock1"></script>
+<script src="../shared/sensory.js?v=lock1"></script><script src="../shared/softaudio.js?v=soft1"></script>
 <script src="../shared/lock.js?v=lock1"></script>
 <script>
 "use strict";
@@ -183,8 +183,7 @@ function loop(now){requestAnimationFrame(loop);try{const dt=Math.min(.033,(now-l
 
 /* ---------- sounds (soft squish, crunchy crackle, pop) ---------- */
 let AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return AC}
-function noise(dur,freq,q,vol){const a=ac();if(!a||!sound)return;const n=Math.floor(a.sampleRate*dur),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
- const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type="bandpass";f.frequency.value=freq;f.Q.value=q;const g=a.createGain();g.gain.value=vol;s.connect(f).connect(g).connect(a.destination);s.start()}
+function noise(dur,freq,q,vol){const a=ac();if(!a||!sound)return;VSSoft.noise(a,dur,freq,q,vol)}
 const squishS=()=>{const T=TYPES[S.type];noise(.18,T.crunch?2600:500+Math.random()*300,T.crunch?.8:1.4,T.crunch?.25:.35);if(T.crunch||(S.mix||{}).foam)for(let i=0;i<4;i++)setTimeout(()=>noise(.03,3000+Math.random()*2000,2,.18),i*30+Math.random()*30)};
 const pokeS=()=>noise(.08,320,2,.35);
 

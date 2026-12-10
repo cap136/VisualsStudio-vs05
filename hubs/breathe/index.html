@@ -53,7 +53,7 @@ input[type=range]{width:100%}.chk{display:flex;gap:6px;align-items:center;font-w
 </div>
 <script src="../../config.js?v=sync16"></script>
 <script src="../shared/vsset.js?v=sync16"></script>
-<script src="../shared/sensory.js?v=lock1"></script>
+<script src="../shared/sensory.js?v=lock1"></script><script src="../shared/softaudio.js?v=soft1"></script>
 <script src="../shared/lock.js?v=lock1"></script>
 <script>
 "use strict";
@@ -97,7 +97,7 @@ function readBlow(dt){let v=0;if(micOn&&an){an.getFloatTimeDomainData(buf);let s
 /* ---------- three ways to do it: 👀 watch & listen (no mic), 👆 hold to blow, 🎤 microphone (optional) ---------- */
 let mode=S.mode||"watch",talkOK=false,lastPh="";
 const canTalk="speechSynthesis" in window;
-function say(t,now){if(!canTalk||!sound||!S.speak)return;try{if(now)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.85;u.pitch=1.05;speechSynthesis.speak(u)}catch(e){}}
+function say(t,now){if(!canTalk||!sound||!S.speak)return;try{if(now)speechSynthesis.cancel();const u=VSSoft.utter(t);speechSynthesis.speak(u)}catch(e){}}
 function intro(){const a=ACTS[S.act]||["","",""],g=S.act==="candles"&&!S.gentle?"blow hard to blow out a candle":"blow out slowly";
  say(`${S.name||a[0]}. ${a[2]}. Watch the circle. When it grows, breathe in through your nose. When it shrinks, ${g}.`,1);guideT=0;lastPh=""}
 function setMode(m,quiet){mode=m;S.mode=m;save();document.body.classList.toggle("watch",m==="watch");
@@ -121,7 +121,7 @@ function autoBlow(){if(mode!=="watch")return 0;const cyc=S.inS+S.outS,ph=guideT%
 const bb=$("#blow"),hOn=e=>{e.preventDefault();hold=true;bb.classList.add("on");try{AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(x){}},hOff=()=>{hold=false;bb.classList.remove("on")};
 bb.onpointerdown=hOn;bb.onpointerup=hOff;bb.onpointerleave=hOff;bb.onpointercancel=hOff;
 addEventListener("keydown",e=>{if(e.code==="Space"&&!e.repeat&&e.target.tagName!=="INPUT"){hold=true;bb.classList.add("on");e.preventDefault()}});addEventListener("keyup",e=>{if(e.code==="Space")hOff()});
-function chime(f){if(!sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f||660;g.gain.value=.12;g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.6);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.6)}catch(e){}}
+function chime(f){if(!sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();VSSoft.tone(AC,f||660,.13,.9)}catch(e){}}
 
 /* ---------- breaths: counting calm out-breaths and the in / out guide ---------- */
 let breaths=0,inBlow=false,blowStart=0,guideT=0,done=false;

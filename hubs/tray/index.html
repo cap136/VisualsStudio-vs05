@@ -53,7 +53,7 @@ input[type=text]{font:inherit;border:2px solid var(--line);border-radius:10px;pa
 <script src="../shared/vsset.js?v=sync16"></script>
 <script src="../shared/album.js?v=sync16" data-tdalbum="1"></script>
 <script src="../shared/themes.js?v=sync16"></script>
-<script src="../shared/sensory.js?v=lock1"></script>
+<script src="../shared/sensory.js?v=lock1"></script><script src="../shared/softaudio.js?v=soft1"></script>
 <script src="../shared/lock.js?v=lock1"></script>
 <script>
 "use strict";
@@ -154,7 +154,7 @@ function stamp(p){const M=MATS[S.mat],e=STAMPS[S.stamp]||"🐾",c=mc;if(M.grain=
  c.save();c.globalCompositeOperation="source-atop";c.globalAlpha=.6;c.drawImage(tint(M.lite),p.x-sz+2,p.y-sz+2);c.drawImage(tint(M.dark),p.x-sz-2,p.y-sz-2);c.globalAlpha=.5;c.drawImage(tint(shade(M.base,-.15)),p.x-sz,p.y-sz);c.restore()}
 function checkFound(){const W=mc.canvas.width,H=mc.canvas.height;for(const h of hidden){if(h.found)continue;const x=Math.round((h.x-12)*DPR),y=Math.round((h.y-12)*DPR),s=Math.round(24*DPR);if(x<0||y<0||x+s>W||y+s>H)continue;
   const d=mc.getImageData(x,y,s,s).data;let clear=0;for(let i=3;i<d.length;i+=16)if(d[i]<110)clear++;if(clear/(d.length/16)>.55){h.found=true;found++;pop(h);msg()}}}
-let pops=[];function pop(h){pops.push({x:h.x,y:h.y,t:1});noise(.12,2400,4,.25);setTimeout(()=>noise(.15,3200,6,.2),90)}
+let pops=[];function pop(h){pops.push({x:h.x,y:h.y,t:1});{const a=ac();if(a&&sound)VSSoft.pop(a,.16)}}
 function msg(){const n=hidden.length,M=MATS[S.mat];$("#st").textContent=!n?"Drag your finger through it.":found>=n?`🎉 You found all ${n}!`:found?`Found ${found} of ${n}. Keep digging!`:M.grain==="water"?`${n} things are hiding under the water. Tap them to scoop them out.`:`${n} things are hiding. Use 🪏 Dig to find them.`}
 
 /* ---------- drawing the scene ---------- */
@@ -183,7 +183,7 @@ let lastT=performance.now();function loop(now){requestAnimationFrame(loop);try{c
 
 /* ---------- sounds ---------- */
 let AC=null,sound=true;const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return AC};
-function noise(dur,freq,qv,vol){const a=ac();if(!a||!sound)return;const n=Math.floor(a.sampleRate*dur),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type="bandpass";f.frequency.value=freq;f.Q.value=qv;const g=a.createGain();g.gain.value=vol;s.connect(f).connect(g).connect(a.destination);s.start()}
+function noise(dur,freq,q,vol){const a=ac();if(!a||!sound)return;VSSoft.noise(a,dur,freq,q,vol)}
 let sT=0;const rustle=sp=>{const now=performance.now();if(now-sT<90)return;sT=now;const M=MATS[S.mat];noise(.09,M.snd[0]*(.8+Math.random()*.4),M.snd[1],Math.min(.22,.04+sp/400))};
 
 /* ---------- touching it ---------- */

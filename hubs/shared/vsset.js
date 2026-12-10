@@ -11,9 +11,9 @@
   var BUILTIN = [
     { id: "vis", name: "My visuals", emoji: "🎨", builtin: true },
     { id: "cb", name: "Choice Boards", emoji: "🃏", builtin: true },
-    { id: "sb", name: "Visual Sensory Break", emoji: "🌈", builtin: true, url: "../sensory/?embed=1&v=farm15", open: "inside", desc: "Sensory bottle, slime, tray, bin and breathing (bubbles, candles and more: watch and listen, hold to blow, or the microphone). Each one has Pick (ready-made, saved or a surprise), Build and Play." },
-    { id: "aac", name: "Talk (AAC)", emoji: "💬", builtin: true, url: "../aac/?embed=1&v=farm15", open: "inside", desc: "Talk with a core-word board. Words stay in the same spots, levels add more, and folders hold more words. Build and print your own boards." },
-    { id: "th", name: "My themes", emoji: "🖼️", builtin: true, url: "../themes/?embed=1&v=farm15", open: "inside", desc: "Make themes from your own pictures: name them, pick an emoji and a color, then use them in timers, Choice Boards, Talk and Sensory Break." },
+    { id: "sb", name: "Visual Sensory Break", emoji: "🌈", builtin: true, url: "../sensory/?embed=1&v=farm16", open: "inside", desc: "Sensory bottle, slime, tray, bin and breathing (bubbles, candles and more: watch and listen, hold to blow, or the microphone). Each one has Pick (ready-made, saved or a surprise), Build and Play." },
+    { id: "aac", name: "Talk (AAC)", emoji: "💬", builtin: true, url: "../aac/?embed=1&v=farm16", open: "inside", desc: "Talk with a core-word board. Words stay in the same spots, levels add more, and folders hold more words. Build and print your own boards." },
+    { id: "th", name: "My themes", emoji: "🖼️", builtin: true, url: "../themes/?embed=1&v=farm16", open: "inside", desc: "Make themes from your own pictures: name them, pick an emoji and a color, then use them in timers, Choice Boards, Talk and Sensory Break." },
     { id: "pdf", name: "PDF Tools", emoji: "📄", builtin: true, url: "../pdf/", open: "here" }
   ];
   var TERMS = {

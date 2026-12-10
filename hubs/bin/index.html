@@ -51,7 +51,7 @@ input[type=range]{width:100%}
 <script src="../shared/vsset.js?v=sync16"></script>
 <script src="../shared/album.js?v=sync16" data-tdalbum="1"></script>
 <script src="../shared/themes.js?v=sync16"></script>
-<script src="../shared/sensory.js?v=lock1"></script>
+<script src="../shared/sensory.js?v=lock1"></script><script src="../shared/softaudio.js?v=soft1"></script>
 <script src="../shared/lock.js?v=lock1"></script>
 <script>
 "use strict";
@@ -214,10 +214,10 @@ let last=performance.now();function loop(now){requestAnimationFrame(loop);try{co
 
 /* ---------- sounds ---------- */
 let AC=null,sound=true;const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return AC};
-function noise(dur,freq,qv,vol){const a=ac();if(!a||!sound)return;const n=Math.floor(a.sampleRate*dur),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type="bandpass";f.frequency.value=freq;f.Q.value=qv;const g=a.createGain();g.gain.value=vol;s.connect(f).connect(g).connect(a.destination);s.start()}
+function noise(dur,freq,q,vol){const a=ac();if(!a||!sound)return;VSSoft.noise(a,dur,freq,q,vol)}
 const SNDF={rice:3200,corn:2400,beans:1500,sand:1800,pebbles:1100,waterbeads:700,pompoms:600,pasta:2000,snow:2600,paper:2900,cotton:500};
 let sT=0;const rustle=v=>{const now=performance.now();if(now-sT<110)return;sT=now;noise(.1,(SNDF[S.fill]||1500)*(.8+Math.random()*.4),.7,Math.min(.25,.05+v/600))};
-function plink(){const a=ac();if(!a||!sound)return;const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.frequency.exponentialRampToValueAtTime(1320,a.currentTime+.12);g.gain.value=.15;g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.4);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.4)}
+function plink(){const a=ac();if(!a||!sound)return;VSSoft.tone(a,1047,.14,.7);setTimeout(()=>VSSoft.tone(a,1568,.1,.8),110)}
 
 /* ---------- hands, scoops and picking up ---------- */
 let tool="scoop",hold=null;const ptr={x:0,y:0,vx:0,vy:0,in:false,t:0};
