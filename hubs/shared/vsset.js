@@ -27,7 +27,7 @@
   function defaults() {
     var d = window.VS_DEFAULTS || {};
     return { title: d.title || "Visuals Studio", tagline: d.tagline || "", pack: d.pack || "classroom", start: d.start || "vis", how: d.how !== false,
-      hideFam: d.hideFam || [], hideBank: d.hideBank || [], pages: d.pages || [], pin: d.pin || "", holiday: d.holiday || "auto" };
+      hideFam: d.hideFam || [], hideBank: d.hideBank || [], pages: d.pages || [], pin: d.pin || "", holiday: d.holiday || "auto", menu: d.menu || {} };
   }
   function get() {
     var s = Object.assign(defaults(), read());

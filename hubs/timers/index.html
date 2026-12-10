@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <script src="../../config.js?v=sync16"></script>
-<script src="../shared/vsset.js?v=sync16"></script>
+<script src="../shared/vsset.js?v=menu1"></script>
 <script src="../shared/themes.js?v=yt1"></script>
 <script src="../../pics.js?v=sync16"></script>
 <script src="../shared/daywheel.js?v=sync16"></script>
@@ -268,27 +268,70 @@ body.edopen:not(.cbmode):not(.btmode):not(.pgmode):not(.setmode) #ed{display:fle
 #ed .wordsx>summary small{color:var(--mute);font-weight:700}
 @media(max-width:760px){#ed{left:0!important;right:0!important;top:auto!important;bottom:0;width:auto;max-height:70vh;border-radius:18px 18px 0 0}}
 .edpop{border:0;box-shadow:0 12px 34px rgba(29,22,38,.28)}
+
+/* ---------- folder pages: tap a folder name to see everything in it as picture buttons ---------- */
+body.landmode #vPv,body.landmode #ed{display:none!important}
+@media(min-width:1181px){body.landmode main{padding-right:0!important}}
+body.cbmode #land,body.btmode #land,body.pgmode #land,body.setmode #land{display:none!important}
+#land{min-height:420px}
+.landhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.landhd h2{margin:0}.landhd .sp{flex:1}
+.landhd .back{border:0;background:none;color:var(--mute);font-weight:800;padding:4px 6px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:4px}.landhd .back:hover{background:#f6f2fa;color:var(--ink)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.lt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px 10px 12px;min-height:150px;text-align:center;cursor:pointer;box-shadow:0 1px 2px rgba(29,22,38,.05);transition:transform .12s,box-shadow .12s}
+.lt:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(29,22,38,.10)}
+.lt[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.lt .lp{width:74px;height:74px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:40px;line-height:1;overflow:hidden}
+.lt .lp img{width:100%;height:100%;object-fit:cover}
+.lt b{font-size:15px;line-height:1.2}.lt small{color:var(--mute);font-size:12px;font-weight:700}
+.lt.newt{border-style:dashed;color:var(--accent)}.lt.newt .lp{background:#f6f2fa;font-size:34px;color:var(--accent)}
+.ltw{position:relative}.ltw .lt{width:100%}
+.ltw .ladd{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;font-weight:900;font-size:16px;cursor:pointer;display:grid;place-items:center;z-index:1}
+.ltw .ladd.have{color:#2bb673;border-color:#2bb673}
+.fold.on{background:var(--soft);color:var(--accent)}
+.fold .ar{padding:6px 7px;margin:-6px -2px -6px -7px;border-radius:6px}.fold .ar:hover{background:#ece4f8}
+
+body.m-nosearch #find{display:none}body.m-nosearch .findrow{justify-content:flex-end}
+body.m-nocount .fold .n{display:none}
+body.m-nopics .side .li .e{display:none}
+.mopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 16px}
+
+/* label bar */
+.side{grid-row:span 3;align-self:start}#land[hidden]{display:none!important}
+.lblbar{display:flex;align-items:center;gap:4px;flex-wrap:wrap;background:#fff;border-radius:14px;padding:6px 8px;box-shadow:0 1px 2px rgba(29,22,38,.06),0 8px 24px rgba(29,22,38,.06);min-height:46px}
+body.cbmode .lblbar,body.btmode .lblbar,body.pgmode .lblbar,body.setmode .lblbar{display:none}
+.lblbar .sp{flex:1}.lbsep{width:1px;height:20px;background:var(--line);margin:0 4px}
+.lbw{display:inline-flex;align-items:center}
+.lb{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px;color:var(--mute);cursor:pointer;min-height:34px}
+.lb .ic{width:15px;height:15px}.lb:hover{background:#f6f2fa;color:var(--ink)}
+.lb[aria-pressed=true]{background:var(--soft);color:var(--accent)}
+.lbx{border:0;background:none;color:var(--mute);font-weight:900;font-size:16px;cursor:pointer;padding:0 6px;margin-left:-4px;border-radius:50%}.lbx:hover{color:#e2453c}
+.lbadd{border:1px dashed #cfc3df;background:none;border-radius:999px;padding:4px 11px;font-weight:800;font-size:13px;color:var(--accent);cursor:pointer;min-height:32px}.lbadd:hover{background:#f6f2fa}
+.lbin{border:1px solid var(--accent)!important;border-radius:999px!important;min-height:32px!important;padding:3px 12px!important;font-size:13px;width:150px}
+.sortit .chips button{border:1px solid var(--line);font-weight:800}.sortit .chips button[aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+.sortit .chips button[aria-pressed=true]::before{content:"✓ "}
+.sortit .tagrow input{border:1px dashed #cfc3df;border-radius:999px}
 </style>
 </head>
 <body>
 <header>
- <h1>🎨 <span id="vsTitle">Visuals Studio</span></h1>
+ <h1><span id="vsTitle">Visuals Studio</span></h1>
  <div class="topName"><h2 id="listName" contenteditable="plaintext-only" spellcheck="false" title="Tap to name your list" aria-label="List name (tap to rename)">✏️ Rename</h2><p class="note" id="nameHint">Tap <b>✏️ Rename</b> to give your list a name (like your crew or program).</p></div>
  <span class="note nosh">Make timers and routines once. Use them on Today, Screens, My Home and student devices.</span><span class="note shonly">Make visual timers and routines. Show them full screen, or send a link to a participant's phone or tablet. Everything you make stays in this browser.</span>
  <span class="sp"></span>
- <a class="btn sm" id="howBtn" href="../../" target="_blank" rel="noopener">❓ How it works</a><button class="btn sm" id="setBtn" type="button">⚙️ Settings</button>
+ <a class="btn sm" id="howBtn" href="../../" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>How it works</a><button class="btn sm" id="setBtn" type="button"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Settings</button>
 </header>
 <main>
  <section class="box side"><button type="button" class="sideTg" id="sideTg" aria-expanded="true" title="Hide the side menu">◂ Hide menu</button><div class="modes" role="tablist" id="modes"></div>
-  <div id="setSide"><h2 style="margin:0 0 6px">⚙️ Settings</h2><p class="note">Choose the content, which tabs show, add your own tabs, hide looks you don't use, and lock settings with a staff PIN.</p></div><div id="pgSide"></div><div id="btSide"><h2 style="margin:0 0 6px">🧪 Sensory bottle</h2><p class="note">Build a calm-down bottle: pick the bottle, the liquid (how slow things fall) and the color, then drop in glitter, pom poms, beads, toys and more.</p><p class="note">Shake it, flip it, or drag it to move everything. It shows how long it takes to settle, so it works as a calm-down timer.</p><p class="note"><b>🔗 Personal link</b> opens just the bottle on a phone or tablet, and <b>📱 Tilt</b> lets them tip the device to move it.</p><a class="btn sm" href="../bottle/" target="_blank" rel="noopener">Open in its own tab ↗</a></div><div id="cbSide"></div><div id="visSide"><div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="row" style="gap:6px"><button class="btn pri sm" id="new">＋ New</button></span></div>
+  <div id="setSide"><h2 style="margin:0 0 6px">⚙️ Settings</h2><p class="note">Choose the content, which tabs show, add your own tabs, hide looks you don't use, and lock settings with a staff PIN.</p></div><div id="pgSide"></div><div id="btSide"><h2 style="margin:0 0 6px">🧪 Sensory bottle</h2><p class="note">Build a calm-down bottle: pick the bottle, the liquid (how slow things fall) and the color, then drop in glitter, pom poms, beads, toys and more.</p><p class="note">Shake it, flip it, or drag it to move everything. It shows how long it takes to settle, so it works as a calm-down timer.</p><p class="note"><b>🔗 Personal link</b> opens just the bottle on a phone or tablet, and <b>📱 Tilt</b> lets them tip the device to move it.</p><a class="btn sm" href="../bottle/" target="_blank" rel="noopener">Open in its own tab ↗</a></div><div id="cbSide"></div><div id="visSide"><div class="findrow"><input type="search" id="find" placeholder="Search" aria-label="Search my timers and routines"><button class="btn pri sm" id="new" title="Make a new timer">+ New</button></div>
   <div class="land" id="kinds" hidden></div>
-  <input type="search" id="find" placeholder="Search" aria-label="Search my timers and routines">
-  <select id="tagF" aria-label="Show timers for a participant, crew or skill area" hidden></select><button type="button" class="listTg" id="listTg" hidden>▴ Close all folders</button>
+  <select id="tagF" aria-label="Show timers for a participant, crew or skill area" hidden></select><button type="button" class="listTg" id="listTg" hidden>Close all folders</button>
   <div class="list" id="list"></div>
   <div class="pub" id="pub"></div></div>
  </section>
- <section class="box pv" id="vPv"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0" id="pvName">Preview</h2><span class="row" style="gap:6px"><button class="btn sm" id="edMode" aria-pressed="true">✏️ Tap to edit: On</button><a class="btn yel sm" id="run" target="_blank" rel="noopener">⛶ Full screen</a><button class="btn sm" id="copy">🔗 Personal link</button><button class="btn sm" id="printBtn">🖨️ Print</button></span></div>
-  <div class="stage" id="stage"></div><p class="note" id="copied" style="min-height:1.2em"><span class="edhint">✏️ Tap any picture or word in the preview to change it.</span> Drag the timer to set the time. Use the buttons under it to try it.</p>
+ <nav class="lblbar" id="lblBar" aria-label="Show timers for"></nav>
+ <section class="box lpage" id="land" hidden></section>
+ <section class="box pv" id="vPv"><div class="pvbar"><h2 id="pvName">Preview</h2><button class="btn pri sm" id="edOpen" aria-pressed="false" title="Open the editor"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Edit</button><button class="btn sm" id="edMode" aria-pressed="true" title="Tap a picture or word in the preview to change it"><span class="dot"></span>Tap to edit</button><a class="btn sm" id="run" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</a><button class="btn sm" id="copy">Personal link</button><button class="btn sm" id="printBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><path d="M7 14h10v7H7z"/></svg>Print</button></div>
+  <div class="stage" id="stage"></div><p class="note" id="copied" style="min-height:1.2em"><span class="edhint">Tap any picture or word in the preview to change it.</span> Drag the timer to set the time. Use the buttons under it to try it.</p>
  </section>
  <section class="box" id="ed"></section>
  <section class="box pv" id="cbPv"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0" id="cbName">Choice board</h2><span class="row" style="gap:6px"><button class="btn sm" id="cbFs" title="Full screen. Lock it so a student can choose, or keep editing.">⛶ Full screen</button><button class="btn sm" id="cbClear">🧹 Start over</button><button class="btn pri sm" id="cbPrint">🖨️ Print</button></span></div>
@@ -363,7 +406,7 @@ let L=T.presets();if(SHARE)L=L.filter(p=>p.source!=="day");
 /* Disappearing dots is now part of Token board (Disappear) */
 L.forEach(p=>{if(p.style==="dots"){const o=p.opts||{};p.style="tokens";p.opts=Object.assign({},o,{tokens:o.dots||10,token:o.dot||"🔵",tokDir:"remove",tokEmpty:"outline"});p._moved=1}});let cur=(q.get("id")&&L.find(p=>p.id===q.get("id")))?q.get("id"):(L[0]&&L[0].id);
 const P=()=>L.find(p=>p.id===cur);
-let wordsOpen=false;let live=null,bankGroup="All",edTab="what",famF="All",kindF="all",findQ="";
+let wordsOpen=false,land=null;let live=null,bankGroup="All",edTab="what",famF="All",kindF="all",findQ="";
 const save=()=>{T.savePresets(L);pubNote()};
 /* ---------- sort timers by student, class and subject ----------
    classes and subjects are saved with the timer; student names stay in this browser only (never published) */
@@ -373,9 +416,17 @@ function getWho(){try{return JSON.parse(localStorage.getItem("td_visuals_who"))|
 function setWho(m){try{localStorage.setItem("td_visuals_who",JSON.stringify(m))}catch(e){}}
 function tagsOf(p){const t=p.tags||{};return{who:getWho()[p.id]||[],cls:t.cls||[],subj:t.subj||[]}}
 function setTags(p,k,arr){if(k==="who"){const m=getWho();if(arr.length)m[p.id]=arr;else delete m[p.id];setWho(m)}else{p.tags=Object.assign({},p.tags||{},{[k]:arr});save()}}
-function allTags(k){const S=new Set();L.forEach(p=>tagsOf(p)[k].forEach(v=>S.add(v)));return[...S].sort((a,b)=>a.localeCompare(b))}
+/* labels you made stay listed even before any timer uses them (kept in this browser only) */
+function getLbl(){try{return Object.assign({who:[],cls:[],subj:[]},JSON.parse(localStorage.getItem("vs:labels")||"{}"))}catch(e){return{who:[],cls:[],subj:[]}}}
+function setLbl(o){try{localStorage.setItem("vs:labels",JSON.stringify(o))}catch(e){}}
+function addLbl(k,v){const o=getLbl();if(!o[k].includes(v)){o[k].push(v);setLbl(o)}}
+function delLbl(k,v){const o=getLbl();o[k]=o[k].filter(x=>x!==v);setLbl(o);L.forEach(p=>{const c=tagsOf(p)[k];if(c.includes(v))setTags(p,k,c.filter(x=>x!==v))});save()}
+function allTags(k){const S=new Set(getLbl()[k]||[]);L.forEach(p=>tagsOf(p)[k].forEach(v=>S.add(v)));return[...S].sort((a,b)=>a.localeCompare(b))}
 const splitTag=f=>[f.slice(0,f.indexOf(":")),f.slice(f.indexOf(":")+1)];
 let tagF="";
+const LBI={who:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',cls:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M18 13.5a7 7 0 0 1 4 6.5"/>',subj:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5"/>'};
+let lblAdding="";
+
 function hasTag(p,f){if(!f)return true;const[k,v]=splitTag(f);return tagsOf(p)[k].includes(v)}
 function autoTag(p){if(!tagF)return;const[k,v]=splitTag(tagF);setTags(p,k,[...new Set([...tagsOf(p)[k],v])])}
 /* list name: whoever opens the page can name their own list (kept in this browser) */
@@ -398,22 +449,25 @@ const KINDS=[["manual","⏱️","My timers"],["routine","🪜","My routines"],["
 function bankMeta(b){return `${SRC[b.source][1]}${b.source==="routine"?" · "+b.steps.length+" steps":b.min?" · "+b.min+" min":""}`}
 function drawList(){
  const tf=$("#tagF"),tg=TAGK.map(([k,e,n])=>{const a=allTags(k);return a.length?`<optgroup label="${e} ${n}">${a.map(v=>`<option value="${esc(k+":"+v)}">${e} ${esc(v)}</option>`).join("")}</optgroup>`:""}).join("");
- tf.innerHTML=`<option value="">📂 Everything</option>${tg}`;tf.value=tagF;if(tf.value!==tagF){tagF="";tf.value=""}tf.hidden=!tg;
+ tf.innerHTML=`<option value="">📂 Everything</option>${tg}`;tf.value=tagF;if(tf.value!==tagF){tagF="";tf.value=""}tf.hidden=true;drawLbl();
  const q=findQ.trim().toLowerCase(),hit=n=>!q||(n||"").toLowerCase().includes(q);
- const bar=(key,e,n,count,body)=>{const open=q?count>0:folds.has(key);if(q&&!count)return "";return `<button type="button" class="fold" data-fold="${esc(key)}" aria-expanded="${open}"><span class="ar">▶</span><span class="fe">${e}</span><span>${esc(n)}</span><span class="n">${count}</span></button>${open?`<div class="fbody">${body()}</div>`:""}`};
+ const bar=(key,e,n,count,body)=>{const open=q?count>0:folds.has(key);if(q&&!count)return "";return `<button type="button" class="fold${land===key?" on":""}" data-fold="${esc(key)}" aria-expanded="${open}" title="Open this folder's page · the arrow opens or closes it here"><span class="ar">▶</span><span class="fe">${e}</span><span>${esc(n)}</span><span class="n">${count}</span></button>${open?`<div class="fbody">${body()}</div>`:""}`};
  let h="";
- KINDS.forEach(([k,e,n])=>{const mine=L.filter(p=>p.source===k);if(k==="day"&&!mine.length)return;const its=mine.filter(p=>hasTag(p,tagF)&&hit(p.name));
+ const MO=MENU();
+ KINDS.forEach(([k,e,n])=>{const mine=L.filter(p=>p.source===k);if(k==="day"&&!mine.length)return;if((k==="manual"&&!MO.mine)||(k==="routine"&&!MO.routine))return;const its=mine.filter(p=>hasTag(p,tagF)&&hit(p.name));
   h+=bar("m:"+k,e,n,its.length,()=>its.map(p=>`<button class="li" data-id="${p.id}" aria-current="${p.id===cur}"><span class="e">${esc(p.emoji||"⏱️")}</span><span><b>${esc(p.name||"Untitled")}</b><small>${esc((T.STYLES[p.style]||{}).n||"")}</small></span></button>`).join("")||`<p class="note" style="margin:4px 0">${tagF?`Nothing for ${esc(splitTag(tagF)[1])} yet.`:"Nothing yet."} Tap ＋ New, or open a ready-made folder below and tap ＋.</p>`)});
  const BK=T.BANK.filter(b=>!(VSS.hideBank||[]).includes(b.g)&&!(SHARE&&b.source==="day")),have=new Set(L.map(p=>p.name)),G=[...new Set(BK.map(b=>b.g))];
  let bh="";G.forEach(g=>{const its=BK.filter(b=>b.g===g&&hit(b.name));
   bh+=bar("b:"+g,"📁",g,its.length,()=>its.map(b=>{const i=T.BANK.indexOf(b),hv=have.has(b.name);return `<div class="lib"><button class="li rm" data-try="${i}" title="Tap to try it in the preview"><span class="e">${esc(b.emoji)}</span><span><b>${esc(b.name)}</b><small>${bankMeta(b)}</small></span></button><button class="add ${hv?"have":""}" data-add="${i}" title="${hv?"Already in your list · tap to add another copy":"Add to my list"}" aria-label="${hv?"Add another copy of":"Add"} ${esc(b.name)}">${hv?"✓":"＋"}</button></div>`}).join("")+(its.length>1?`<button class="btn sm gh" data-addall="${esc(g)}" style="align-self:flex-start">＋ Add all ${its.length}</button>`:""))});
- if(bh)h+=`<div class="fsec">Ready-made</div>`+bh;
+ if(bh&&MO.bank)h+=`<div class="fsec">Ready-made</div>`+bh;
  $("#list").innerHTML=h||`<p class="note">Nothing matches.</p>`;
  $("#listTg").hidden=!folds.size||!!q;
  const L2=$("#list");
- L2.querySelectorAll("[data-fold]").forEach(b=>b.onclick=()=>{if(q)return;const k=b.dataset.fold;folds.has(k)?folds.delete(k):folds.add(k);saveFolds();drawList()});
- L2.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{if(b.dataset.id===cur){startFresh();return}cur=b.dataset.id;drawAll();if(innerWidth<760)$(".pv").scrollIntoView({behavior:"smooth"})});
- L2.querySelectorAll("[data-try]").forEach(b=>b.onclick=()=>{const t=T.fromBank(T.BANK[+b.dataset.try]);if(!live)live=T.mount($("#stage"),t);else live.set(t);$("#pvName").textContent="Trying: "+t.name;if(innerWidth<760)$(".pv").scrollIntoView({behavior:"smooth"})});
+ L2.querySelectorAll("[data-fold]").forEach(b=>b.onclick=e=>{const k=b.dataset.fold;
+  if(e.target.closest(".ar")){if(q)return;folds.has(k)?folds.delete(k):folds.add(k);saveFolds();drawList();return}
+  folds.add(k);saveFolds();landShow(k)});
+ L2.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{if(land){landLeave();cur=b.dataset.id;drawAll();return}if(b.dataset.id===cur){startFresh();return}cur=b.dataset.id;drawAll();if(innerWidth<760)$(".pv").scrollIntoView({behavior:"smooth"})});
+ L2.querySelectorAll("[data-try]").forEach(b=>b.onclick=()=>{if(land){landLeave();drawList()}const t=T.fromBank(T.BANK[+b.dataset.try]);if(!live)live=T.mount($("#stage"),t);else live.set(t);$("#pvName").textContent="Trying: "+t.name;if(innerWidth<760)$(".pv").scrollIntoView({behavior:"smooth"})});
  L2.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const t=T.fromBank(T.BANK[+b.dataset.add]);L.push(t);autoTag(t);cur=t.id;folds.add("m:"+t.source);saveFolds();save();edTab="what";drawAll()});
  L2.querySelectorAll("[data-addall]").forEach(b=>b.onclick=()=>{const g=b.dataset.addall;BK.filter(x=>x.g===g&&hit(x.name)).forEach(x=>{if(!have.has(x.name)){const t=T.fromBank(x);L.push(t);autoTag(t);folds.add("m:"+t.source)}});saveFolds();save();drawList()});
 }
@@ -508,7 +562,7 @@ ${uses.includes("tokens")?`<div class="tokbox">
  let body="";
  if(edTab==="what")body=`<div class="grp"><h4>What it times</h4><div class="seg">${Object.entries(SRC).filter(([k])=>!(SHARE&&k==="day")).map(([k,[e,n]])=>`<button data-src="${k}" aria-pressed="${p.source===k}">${e} ${n}</button>`).join("")}</div><p class="note">${SRC[p.source][2]}</p></div>
   <div class="grp">${src}</div>
-  <details class="grp sortit"><summary><h4 style="display:inline">🗂️ Sort it</h4> <small class="note">(optional)</small></summary><p class="note">Put it under a ${TM.person}, a ${TM.group} or a ${TM.topic}${TM.sortEx}. Then pick one from the 📂 menu above your list to see just those.</p>${TAGK.map(([k,e,n,one])=>{const mine=tagsOf(p)[k];return `<div class="tagrow"><b>${e} ${n}</b><div class="chips">${allTags(k).map(v=>`<button data-tg="${k}" data-tv="${esc(v)}" aria-pressed="${mine.includes(v)}">${esc(v)}</button>`).join("")}<input type="text" data-tnew="${k}" placeholder="＋ New ${one}" maxlength="30" aria-label="Add a new ${one}"></div>${k==="who"?`<small class="note">${TM.Person} names stay in this browser only and are never published.</small>`:""}</div>`}).join("")}</details>`;
+  <div class="grp sortit"><h4>Labels</h4><p class="note">Tap a label to put this under it. Tap it again to take it off. The labels also show at the top of the page, so you can see just one ${TM.person}, ${TM.group} or ${TM.topic}.</p>${TAGK.map(([k,e,n,one])=>{const mine=tagsOf(p)[k];return `<div class="tagrow"><b>${n}</b><div class="chips">${allTags(k).map(v=>`<button data-tg="${k}" data-tv="${esc(v)}" aria-pressed="${mine.includes(v)}">${esc(v)}</button>`).join("")}<input type="text" data-tnew="${k}" placeholder="+ New ${one}" maxlength="30" aria-label="Add a new ${one}"></div>${k==="who"?`<small class="note">${TM.Person} names stay in this browser only and are never published.</small>`:""}</div>`}).join("")}</div>`;
  if(edTab==="look")body=`<div class="cur"><span>${ST.e||"⏱️"}</span><div><b>${esc(ST.n||"")}</b><small>${esc(ST.d||"")}</small></div></div>
   ${OPTS.trim()?`<div class="grp optsfirst"><h4>Options for ${esc(ST.n||"this look")}</h4>${OPTS}</div>`:""}
   <div class="grp"><h4>Picture size</h4><div class="szr"><span class="szl"><b>Pictures</b><small>Every picture in this timer: cards, steps, tokens, travelers</small></span><span style="font-size:13px">🖼️</span><input type="range" min="0.4" max="2" step="0.1" data-sz="picSize" value="${O.picSize}" aria-label="Picture size"><span style="font-size:24px">🖼️</span><output data-szo="picSize">${Math.round(O.picSize*100)}%</output></div><button class="btn sm gh" data-psr>Reset picture size</button></div>
@@ -548,7 +602,7 @@ function bindEd(){const p=P();const ed=$("#ed");
  $("#nm").oninput=e=>{p.name=e.target.value;save();drawList();$("#pvName").textContent=p.name||"Preview"};
  ed.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{edTab=b.dataset.tab;const eb=$("#ed .edbody");drawEd();if(eb)$("#ed .edbody").scrollTop=0});
  ed.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=b.dataset.tg,v=b.dataset.tv,c=tagsOf(p)[k];setTags(p,k,c.includes(v)?c.filter(x=>x!==v):[...c,v]);drawList();drawEd()});
- ed.querySelectorAll("[data-tnew]").forEach(i=>i.onchange=()=>{const v=i.value.replace(/\s+/g," ").trim().slice(0,30);if(!v)return;const k=i.dataset.tnew;setTags(p,k,[...new Set([...tagsOf(p)[k],v])]);drawList();drawEd();const n=document.querySelector(`[data-tnew="${k}"]`);if(n)n.focus()});
+ ed.querySelectorAll("[data-tnew]").forEach(i=>i.onchange=()=>{const v=i.value.replace(/\s+/g," ").trim().slice(0,30);if(!v)return;const k=i.dataset.tnew;addLbl(k,v);setTags(p,k,[...new Set([...tagsOf(p)[k],v])]);drawList();drawEd();const n=document.querySelector(`[data-tnew="${k}"]`);if(n)n.focus()});
  ed.querySelectorAll("[data-font]").forEach(b=>{T.loadFont(b.dataset.font);b.onclick=()=>setOpt("textFont",b.dataset.font,true)});
  ed.querySelectorAll("[data-tcol]").forEach(b=>b.onclick=()=>setOpt("textColor",b.dataset.tcol,true));
  const tcc=ed.querySelector("[data-tcolc]");if(tcc)tcc.oninput=()=>setOpt("textColor",tcc.value,false);
@@ -889,7 +943,7 @@ const MICON={vis:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h
  pdf:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',ss:'<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h6"/>'};
 const MICON_X='<path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h4"/>';
 function renderModes(){const P=VSS.pages.filter(p=>p.show);
- $("#modes").innerHTML=P.map(p=>{const m=modeOf(p),lab=`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${MICON[p.id]||MICON_X}</svg><span>${esc(tabName(p))}</span>`;return m?`<button data-mode="${esc(m)}" aria-pressed="${curMode===m}">${lab}</button>`:`<a class="modelink" href="${esc(p.url)}" ${p.id==="pdf"?"":'target="_blank" rel="noopener"'}>${lab}</a>`}).join("");
+ $("#modes").innerHTML=P.map(p=>{const m=modeOf(p),lab=`${MENU().emoji?`<span class="ic" style="text-align:center">${esc(p.emoji||"📄")}</span>`:`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${MICON[p.id]||MICON_X}</svg>`}<span>${esc(tabName(p))}</span>`;return m?`<button data-mode="${esc(m)}" aria-pressed="${curMode===m}">${lab}</button>`:`<a class="modelink" href="${esc(p.url)}" ${p.id==="pdf"?"":'target="_blank" rel="noopener"'}>${lab}</a>`}).join("");
  document.querySelectorAll("#modes [data-mode]").forEach(b=>b.onclick=()=>setMode(b.dataset.mode))}
 function applyLook(){const t=VS.terms?VS.terms():{};
  $("#vsTitle").textContent=VSS.title||"Visuals Studio";document.title=VSS.title||"Visuals Studio";
@@ -898,7 +952,10 @@ function applyLook(){const t=VS.terms?VS.terms():{};
  const nh=$("#nameHint");if(nh)nh.innerHTML=`Tap <b>✏️ Rename</b> to give your list a name (${esc(t.hint||"like your room or class")}).`;
  const tf=$("#tagF");if(tf)tf.setAttribute("aria-label",`Show timers for a ${t.person}, ${t.group} or ${t.topic}`);
  const cp=$("#copy");if(cp)cp.innerHTML='<svg class="ic" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'+esc(t.link||"Student link");
- renderModes()}
+ applyMenu();renderModes()}
+/* side menu options from Settings → Side menu */
+function MENU(){return Object.assign({search:true,mine:true,routine:true,bank:true,counts:true,pics:true,emoji:false},VSS.menu||{})}
+function applyMenu(){const m=MENU(),B=document.body;B.classList.toggle("m-nosearch",!m.search);B.classList.toggle("m-nocount",!m.counts);B.classList.toggle("m-nopics",!m.pics);if(typeof drawList==="function"&&$("#list"))try{drawList()}catch(e){}}
 function pageById(id){return VSS.pages.find(p=>p.id===id)}
 function drawPage(id){const p=pageById(id);if(!p)return;
  $("#pgSide").innerHTML=`<h2 style="margin:0 0 6px">${esc(p.emoji||"📄")} ${esc(p.name||"Page")}</h2><p class="note">${p.builtin?esc(p.desc||""):"Added in ⚙️ Settings."}</p><a class="btn sm" href="${esc(p.builtin?p.url.replace("?embed=1",""):p.url)}" target="_blank" rel="noopener">Open in its own tab ↗</a>
@@ -926,6 +983,7 @@ function drawSettings(){const S=VSS,t=VS.terms();
   <h4 style="margin-top:12px">＋ Add a tab</h4><div class="row" style="align-items:flex-end"><label class="f" style="width:70px">Emoji<input type="text" id="nE" value="⭐" maxlength="4"></label><label class="f" style="flex:1;min-width:140px">Name<input type="text" id="nN" placeholder="Like Calm Tools" maxlength="24"></label></div>
   <div class="row" style="margin-top:6px"><label class="f" style="flex:1">Web address<input type="url" id="nU" placeholder="https://…"></label></div>
   <div class="row" style="margin-top:6px"><div class="seg"><button data-nopen="inside" aria-pressed="true" id="nIn">Open inside the Studio</button><button data-nopen="tab" aria-pressed="false" id="nTab">Open in a new tab</button></div><button class="btn sm" id="nAdd">＋ Add tab</button></div><p class="note" id="nMsg"></p></div>
+ <div class="grp"><h4>Side menu</h4><p class="note">Choose what shows in the menu on the left. Tabs above; folders and extras here.</p><div class="mopts">${[["search","Search box"],["mine","My timers folder"],["routine","My routines folder"],["bank","Ready-made folders"],["counts","How many are in each folder"],["pics","Pictures next to names"],["emoji","Emojis on the tabs (instead of line icons)"]].map(([k,n])=>`<label class="chk"><input type="checkbox" data-mopt="${k}" ${MENU()[k]?"checked":""}> ${n}</label>`).join("")}</div></div>
  <div class="grp"><h4>Timer looks to show</h4><p class="note">Hide groups of looks you don't use, so the Look tab stays short.</p><div class="row" style="flex-wrap:wrap;gap:4px 14px">${fams.map(f=>`<label class="chk"><input type="checkbox" data-fam="${esc(f)}" ${S.hideFam.includes(f)?"":"checked"}> ${esc(f)}</label>`).join("")}</div></div>
  <div class="grp"><h4>📚 Bank groups to show</h4><div class="row" style="flex-wrap:wrap;gap:4px 14px">${BG.map(g=>`<label class="chk"><input type="checkbox" data-bgr="${esc(g)}" ${S.hideBank.includes(g)?"":"checked"}> ${esc(g)}</label>`).join("")}</div></div>
  <div class="grp"><h4>🔒 Lock settings</h4><p class="note">${S.pin?"Settings are locked with a staff PIN.":"Add a staff PIN so only staff can change these settings."}</p><div class="row"><input type="password" id="sPin" inputmode="numeric" maxlength="12" placeholder="New PIN" style="width:150px" aria-label="New staff PIN"><button class="btn sm" id="sPinSet">${S.pin?"Change PIN":"Set PIN"}</button>${S.pin?`<button class="btn sm gh" id="sPinOff">Remove PIN</button>`:""}</div></div>
@@ -939,6 +997,7 @@ function drawSettings(){const S=VSS,t=VS.terms();
  B.querySelectorAll("[data-hol]").forEach(b=>b.onclick=()=>{upd(s=>s.holiday=b.dataset.hol);location.reload()});
  B.querySelector("#sStarters").onclick=()=>{if(!confirmSwap())return;T.savePresets(JSON.parse(JSON.stringify(T.STARTERS)));location.reload()};
  B.querySelectorAll("[data-pname]").forEach(i=>i.oninput=()=>upd(s=>s.pages[+i.dataset.pname].name=i.value));
+ B.querySelectorAll("[data-mopt]").forEach(c=>c.onchange=()=>upd(s=>{s.menu=Object.assign({},s.menu||{},{[c.dataset.mopt]:c.checked})}));
  B.querySelectorAll("[data-pshow]").forEach(c=>c.onchange=()=>upd(s=>s.pages[+c.dataset.pshow].show=c.checked,true));
  B.querySelectorAll("[data-pmv]").forEach(b=>b.onclick=()=>upd(s=>{const i=+b.dataset.pmv,j=i+(+b.dataset.d);[s.pages[i],s.pages[j]]=[s.pages[j],s.pages[i]]},true));
  B.querySelectorAll("[data-pdel]").forEach(b=>b.onclick=()=>upd(s=>s.pages.splice(+b.dataset.pdel,1),true));
@@ -964,7 +1023,37 @@ if(q.get("tab")==="choice")setMode("cb");if(["bottle","sensory"].includes(q.get(
 /* Start fresh: tap the visual that's already open → back to how main (the original) has it, or how it started (keeps its spot, folder tags and links) */
 function freshOf(p){const S=(Array.isArray(window.VS_MAIN_TIMERS)?window.VS_MAIN_TIMERS:[]).concat(Array.isArray(window.TD_TIMERS)?window.TD_TIMERS:[],T.STARTERS||[]);const st=S.find(x=>x.id===p.id);if(st)return JSON.parse(JSON.stringify(st));const bk=(T.BANK||[]).find(x=>x.name===(p.bk||p.name));if(bk){const c=T.fromBank(bk);c.id=p.id;return c}return{id:p.id,name:"New timer",emoji:"⏱️",source:"manual",min:5,label:"",pic:"⏱️",style:"wedge",opts:{}}}
 function startFresh(){if(document.body.classList.contains("lock"))return;const p=P();if(!p)return;const f=freshOf(p);if(p.tags)f.tags=p.tags;const sk=x=>{const c=Object.assign({},x);delete c.tags;delete c.bk;delete c.id;return JSON.stringify(c)};if(sk(f)===sk(p))return;const i=L.indexOf(p);if(!confirm(`Start fresh?\n\nThis puts "${p.name||"this visual"}" back to how it started and removes all the changes you made to it. Your other visuals stay as they are.`))return;if(i<0)return;L[i]=f;save();if(live&&live.set)live.set(f);drawAll()}
-function drawAll(){drawList();drawEd();$("#pvName").textContent=P()?P().name||"Preview":"Preview";if(P()){if(!live)live=T.mount($("#stage"),P());else live.set(P())}else $("#stage").innerHTML="";updLinks()}
+/* ---------- label bar: All + every student, class and subject, with + buttons to add new ones ---------- */
+function drawLbl(){const B=$("#lblBar");if(!B)return;const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${LBI[k]}</svg>`;
+ let h=`<button class="lb" data-lbv="" aria-pressed="${!tagF}">All</button>`;
+ TAGK.forEach(([k])=>{const a=allTags(k);if(a.length)h+=`<span class="lbsep"></span>`+a.map(v=>{const on=tagF===k+":"+v;return `<span class="lbw"><button class="lb" data-lbv="${esc(k+":"+v)}" aria-pressed="${on}">${ic(k)}${esc(v)}</button>${on?`<button class="lbx" data-lbdel="${esc(k+":"+v)}" title="Remove this label" aria-label="Remove the label ${esc(v)}">×</button>`:""}</span>`}).join("")});
+ h+=`<span class="sp"></span>`+TAGK.map(([k,e,n,one])=>lblAdding===k?`<input class="lbin" data-lbnew="${k}" placeholder="New ${esc(one)}" maxlength="30" aria-label="Name of the new ${esc(one)}">`:`<button class="lbadd" data-lbadd="${k}">+ ${esc(one.charAt(0).toUpperCase()+one.slice(1))}</button>`).join("");
+ B.innerHTML=h;
+ B.querySelectorAll("[data-lbv]").forEach(b=>b.onclick=()=>{tagF=b.dataset.lbv;drawList();if(land)drawLand()});
+ B.querySelectorAll("[data-lbdel]").forEach(b=>b.onclick=()=>{const[k,v]=splitTag(b.dataset.lbdel);if(!confirm(`Remove the label "${v}"? Your timers stay. They just won't be under "${v}" anymore.`))return;delLbl(k,v);tagF="";drawList();drawEd();if(land)drawLand()});
+ B.querySelectorAll("[data-lbadd]").forEach(b=>b.onclick=()=>{lblAdding=b.dataset.lbadd;drawLbl();const i=B.querySelector("[data-lbnew]");if(i)i.focus()});
+ const ni=B.querySelector("[data-lbnew]");if(ni){let done=false;const fin=()=>{if(done)return;done=true;const v=ni.value.replace(/\s+/g," ").trim().slice(0,30),k=ni.dataset.lbnew;lblAdding="";if(v){addLbl(k,v);tagF=k+":"+v}drawList();drawEd();if(land)drawLand()};
+  ni.onkeydown=e=>{if(e.key==="Enter")fin();if(e.key==="Escape"){ni.value="";fin()}};ni.onblur=fin}}
+/* ---------- folder pages ---------- */
+function landLeave(){land=null;document.body.classList.remove("landmode");$("#land").hidden=true}
+function landShow(k){land=k;document.body.classList.add("landmode");$("#land").hidden=false;drawLand();drawList();if(innerWidth<760)$("#land").scrollIntoView({behavior:"smooth"})}
+function drawLand(){if(!land)return;const D=$("#land"),pic=e=>window.TDPics&&TDPics.isImg&&TDPics.isImg(e)?TDPics.html(e,"tdpic"):esc(e||"⏱️");
+ const back=`<button class="back" data-lback><svg class="ic" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>Back</button>`;
+ if(land.startsWith("m:")){const k=land.slice(2),K=KINDS.find(x=>x[0]===k);if(!K){landLeave();return}
+  const its=L.filter(p=>p.source===k&&hasTag(p,tagF));
+  D.innerHTML=`<div class="landhd">${back}<h2>${esc(K[2])}</h2><span class="note">${its.length} ${its.length===1?"item":"items"}</span></div>
+   <div class="lgrid">${its.map(p=>`<button class="lt" data-lid="${p.id}" aria-current="${p.id===cur}"><span class="lp">${pic(p.emoji)}</span><b>${esc(p.name||"Untitled")}</b><small>${esc((T.STYLES[p.style]||{}).n||"")}</small></button>`).join("")}
+   <button class="lt newt" data-lnew><span class="lp">+</span><b>New</b><small>Make one from scratch</small></button></div>`}
+ else{const g=land.slice(2),have=new Set(L.map(p=>p.name)),its=T.BANK.filter(b=>b.g===g&&!(SHARE&&b.source==="day"));if(!its.length){landLeave();return}
+  D.innerHTML=`<div class="landhd">${back}<h2>${esc(g)}</h2><span class="note">Ready-made · tap one to try it</span><span class="sp"></span>${its.length>1?`<button class="btn sm" data-laddall>+ Add all ${its.length}</button>`:""}</div>
+   <div class="lgrid">${its.map(b=>{const i=T.BANK.indexOf(b),hv=have.has(b.name);return `<div class="ltw"><button class="lt" data-ltry="${i}"><span class="lp">${pic(b.emoji)}</span><b>${esc(b.name)}</b><small>${bankMeta(b)}</small></button><button class="ladd ${hv?"have":""}" data-ladd="${i}" title="${hv?"Already in your list · tap to add another copy":"Add to my list"}" aria-label="${hv?"Add another copy of":"Add"} ${esc(b.name)}">${hv?"✓":"+"}</button></div>`}).join("")}</div>`}
+ D.querySelector("[data-lback]").onclick=()=>{landLeave();drawAll()};
+ D.querySelectorAll("[data-lid]").forEach(b=>b.onclick=()=>{landLeave();cur=b.dataset.lid;drawAll();if(innerWidth<760)$(".pv").scrollIntoView({behavior:"smooth"})});
+ const nb=D.querySelector("[data-lnew]");if(nb)nb.onclick=()=>{landLeave();$("#new").click()};
+ D.querySelectorAll("[data-ltry]").forEach(b=>b.onclick=()=>{landLeave();drawList();const t=T.fromBank(T.BANK[+b.dataset.ltry]);if(!live)live=T.mount($("#stage"),t);else live.set(t);$("#pvName").textContent="Trying: "+t.name;if(innerWidth<760)$(".pv").scrollIntoView({behavior:"smooth"})});
+ D.querySelectorAll("[data-ladd]").forEach(b=>b.onclick=()=>{const t=T.fromBank(T.BANK[+b.dataset.ladd]);L.push(t);autoTag(t);folds.add("m:"+t.source);saveFolds();save();drawLand();drawList()});
+ const aa=D.querySelector("[data-laddall]");if(aa)aa.onclick=()=>{const g=land.slice(2),have=new Set(L.map(p=>p.name));T.BANK.filter(x=>x.g===g).forEach(x=>{if(!have.has(x.name)){const t=T.fromBank(x);L.push(t);autoTag(t);folds.add("m:"+t.source)}});saveFolds();save();drawLand();drawList()}}
+function drawAll(){if(land)drawLand();drawList();drawEd();$("#pvName").textContent=P()?P().name||"Preview":"Preview";if(P()){if(!live)live=T.mount($("#stage"),P());else live.set(P())}else $("#stage").innerHTML="";updLinks()}
 drawAll();pubNote();
 })();
 </script>
