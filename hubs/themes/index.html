@@ -37,6 +37,12 @@ input[type=text]{font:inherit;border:2px solid var(--line);border-radius:10px;pa
 .pc img{max-width:100%;max-height:100%;object-fit:contain}
 .pc input{width:100%;font-size:13px;padding:5px 7px}
 .pc .x{border:none;background:none;color:var(--mute);font-weight:900;font-size:12px;align-self:flex-end}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:8px}
+.vc{border:2px solid var(--line);border-radius:14px;padding:6px;background:#fff;display:flex;flex-direction:column;gap:5px}
+.vc .vt{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:0;padding:0}
+.vc .vt img{width:100%;height:100%;object-fit:cover;display:block}.vc .vt i{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-style:normal;font-size:26px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.vc input{width:100%;font-size:13px;padding:5px 7px}.vc .x{border:none;background:none;color:var(--mute);font-weight:900;font-size:12px;align-self:flex-end}
+.vadd{display:flex;gap:6px;flex-wrap:wrap}.vadd input{flex:1;min-width:160px}
 .uses{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
 .uses div{border:2px solid var(--line);border-radius:12px;padding:8px;font-size:13px}.uses b{display:block}
 .empty{color:var(--mute);padding:30px;text-align:center}
@@ -52,7 +58,7 @@ input[type=text]{font:inherit;border:2px solid var(--line);border-radius:10px;pa
 </div>
 <input type="file" id="file" accept="image/*" multiple hidden>
 <script src="../shared/album.js?v=sync16" data-tdalbum="1"></script>
-<script src="../shared/themes.js?v=sync16"></script>
+<script src="../shared/themes.js?v=yt1"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s),q=new URLSearchParams(location.search);if(q.get("embed"))document.body.classList.add("embed");
@@ -62,7 +68,7 @@ const COLS=["#ff5e7e","#e2453c","#ff9f43","#ffe14d","#58c96b","#2bb3a3","#4d96ff
 let T=[],sel=null,busy=false;
 const uid=()=>"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 async function refresh(){T=await VSThemes.load();if(sel&&!T.find(t=>t.id===sel))sel=null;if(!sel&&T[0])sel=T[0].id;draw()}
-function draw(){$("#list").innerHTML=T.length?T.map(t=>`<button class="tc" data-t="${t.id}" aria-pressed="${t.id===sel}" style="--tcol:${t.color||"#eee"}33"><span class="e">${esc(t.emoji||"⭐")}</span><span><b>${esc(t.name)}</b><small>${t.pics.length} picture${t.pics.length===1?"":"s"}</small></span><span class="th">${t.pics.slice(0,3).map(p=>`<img src="${p.src}" alt="">`).join("")}</span></button>`).join(""):`<p class="note">No themes yet.</p>`;
+function draw(){$("#list").innerHTML=T.length?T.map(t=>`<button class="tc" data-t="${t.id}" aria-pressed="${t.id===sel}" style="--tcol:${t.color||"#eee"}33"><span class="e">${esc(t.emoji||"⭐")}</span><span><b>${esc(t.name)}</b><small>${t.pics.length} picture${t.pics.length===1?"":"s"}${t.videos.length?` · ${t.videos.length} video${t.videos.length===1?"":"s"}`:""}</small></span><span class="th">${t.pics.slice(0,3).map(p=>`<img src="${p.src}" alt="">`).join("")}</span></button>`).join(""):`<p class="note">No themes yet.</p>`;
  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{sel=b.dataset.t;draw()});
  const t=T.find(x=>x.id===sel);
  if(!t){$("#ed").innerHTML=`<div class="empty"><div style="font-size:48px">🖼️</div><h2>Make your first theme</h2><p>Tap ＋ New theme, give it a name, then add pictures.</p></div>`;return}
@@ -72,16 +78,27 @@ function draw(){$("#list").innerHTML=T.length?T.map(t=>`<button class="tc" data-
   <h3>Color</h3><div class="sw">${COLS.map(c=>`<button data-c="${c}" style="background:${c}" aria-pressed="${t.color===c}"></button>`).join("")}</div>
   <h3>Pictures</h3><div class="drop" id="drop"><b>Drop pictures here</b>, paste one (Ctrl/⌘ + V), or <button class="btn sm y" id="addP">📤 Choose pictures</button><p class="note" id="pmsg" style="margin:6px 0 0">You can pick several at once. Name each one so you can find it later.</p></div>
   ${t.pics.length?`<div class="pics">${t.pics.map(p=>`<div class="pc"><div class="im"><img src="${p.src}" alt="${esc(p.name)}"></div><input type="text" data-pn="${p.id}" value="${esc(p.name)}" placeholder="Name it" aria-label="Picture name"><button class="x" data-px="${p.id}">✕ Remove</button></div>`).join("")}</div>`:`<p class="note">No pictures yet.</p>`}
+  <h3>YouTube videos</h3><p class="note">Paste a YouTube link. Theme videos can play while a timer runs, during a Sensory Break, from a Choice Board pick, or from a Talk button.</p>
+  <div class="vadd"><input type="text" id="vUrl" placeholder="Paste a YouTube link" aria-label="YouTube link"><input type="text" id="vName" placeholder="Name it (optional)" maxlength="40" aria-label="Video name"><button class="btn sm y" id="vAdd">Add video</button></div><p class="note" id="vmsg" role="status" style="min-height:1.2em;margin:4px 0 0"></p>
+  ${t.videos.length?`<div class="vids">${t.videos.map((v,i)=>`<div class="vc"><button class="vt" data-vp="${i}" aria-label="Play ${esc(v.name||"video")}"><img src="${VSThemes.thumb(v.url)}" alt="" loading="lazy"><i>▶</i></button><input type="text" data-vn="${i}" value="${esc(v.name)}" placeholder="Name it" aria-label="Video name"><button class="x" data-vx="${i}">✕ Remove</button></div>`).join("")}</div>`:`<p class="note">No videos yet.</p>`}
   <h3>Where to use it</h3><div class="uses">
-   <div><b>⏱️ Timers and routines</b>Tap any picture in a timer, a token or a racer, then 📁 Album → the "${esc(VSThemes.folderOf(t))}" folder.</div>
-   <div><b>🃏 Choice Boards</b>The theme shows up as its own group in the picture bank.</div>
-   <div><b>💬 Talk (AAC)</b>In 🛠️ Build, use "🖼️ Make a board from a theme", or pick theme pictures for any button.</div>
-   <div><b>🌈 Sensory Break</b>Hide the pictures in the bin or tray, or drop them in a bottle or slime.</div></div>`;
+   <div><b>⏱️ Timers and routines</b>Tap any picture in a timer, a token or a racer, then 📁 Album → the "${esc(VSThemes.folderOf(t))}" folder. Theme videos show up in each timer's video library, and can play while the timer runs.</div>
+   <div><b>🃏 Choice Boards</b>The theme shows up as its own group in the picture bank. Videos are in it too: when the board is locked, picking a video plays it.</div>
+   <div><b>💬 Talk (AAC)</b>In 🛠️ Build, use "🖼️ Make a board from a theme", or pick theme pictures for any button. Any button can also play a theme video.</div>
+   <div><b>🌈 Sensory Break</b>Hide the pictures in the bin or tray, or drop them in a bottle or slime. Use "Theme video" at the top to play music or a video during the break.</div></div>`;
  const tn=$("#tn");tn.onchange=async()=>{const M=VSThemes.meta(),m=M.find(x=>x.id===t.id);const old=VSThemes.folderOf(m);m.name=tn.value.trim()||"My theme";VSThemes.setMeta(M);
   /* keep the album folder name in step */
   const nf=VSThemes.folderOf(m),all=await TDAlbum.all();for(const r of all)if((r.tags||[]).includes("theme:"+t.id)&&r.folder===old){r.folder=nf;await TDAlbum.put(r)}refresh()};
  document.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{const M=VSThemes.meta();M.find(x=>x.id===t.id).emoji=b.dataset.e;VSThemes.setMeta(M);refresh()});
  document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const M=VSThemes.meta();M.find(x=>x.id===t.id).color=b.dataset.c;VSThemes.setMeta(M);refresh()});
+ const setV=f=>{const M=VSThemes.meta(),m=M.find(x=>x.id===t.id);m.videos=f(VSThemes.vidsOf(m).slice());VSThemes.setMeta(M)};
+ const vAdd=()=>{const u=$("#vUrl").value.trim();if(!u)return;if(!VSThemes.ytId(u)){$("#vmsg").textContent="That doesn't look like a YouTube link. Copy the link from the Share button on YouTube.";return}
+  if(t.videos.some(v=>VSThemes.ytId(v.url)===VSThemes.ytId(u))){$("#vmsg").textContent="That video is already in this theme.";return}
+  setV(a=>a.concat([{name:$("#vName").value.trim(),url:u}]));refresh()};
+ $("#vAdd").onclick=vAdd;$("#vUrl").onkeydown=$("#vName").onkeydown=e=>{if(e.key==="Enter")vAdd()};
+ document.querySelectorAll("[data-vn]").forEach(i=>i.onchange=()=>{setV(a=>{a[+i.dataset.vn].name=i.value.trim();return a})});
+ document.querySelectorAll("[data-vx]").forEach(b=>b.onclick=()=>{setV(a=>{a.splice(+b.dataset.vx,1);return a});refresh()});
+ document.querySelectorAll("[data-vp]").forEach(b=>b.onclick=()=>{const v=t.videos[+b.dataset.vp];if(v)VSThemes.play(v.url,{name:v.name||t.name})});
  $("#addP").onclick=()=>$("#file").click();
  const dr=$("#drop");dr.ondragover=e=>{e.preventDefault();dr.classList.add("over")};dr.ondragleave=()=>dr.classList.remove("over");dr.ondrop=e=>{e.preventDefault();dr.classList.remove("over");addFiles([...e.dataTransfer.files])};
  document.querySelectorAll("[data-pn]").forEach(i=>i.onchange=async()=>{const r=await TDAlbum.get(i.dataset.pn);if(r){r.name=i.value.trim();await TDAlbum.put(r)}});

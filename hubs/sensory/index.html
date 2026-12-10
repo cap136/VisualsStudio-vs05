@@ -24,6 +24,7 @@ iframe{flex:1;width:100%;border:0;min-height:0}
 </head>
 <body>
 <div class="top"><h1>🌈 Visual Sensory Break</h1><span id="acts"></span><span class="note">Pick, build or play. Everything stays in this browser.</span></div>
+<script src="../shared/themes.js?v=yt1"></script>
 <iframe id="fr" title="Sensory activity" allow="fullscreen; clipboard-write; accelerometer; gyroscope; microphone" allowfullscreen></iframe>
 <script>
 const q=new URLSearchParams(location.search);if(q.get("embed"))document.body.classList.add("embed");if(q.get("view"))document.body.classList.add("view");
@@ -32,8 +33,9 @@ let cur=q.get("a")||(()=>{try{return localStorage.getItem("vs:sensoryAct")}catch
 function open(a,extra){cur=a;try{localStorage.setItem("vs:sensoryAct",a)}catch(e){}const p=new URLSearchParams({embed:"1",v:"farm16"});if(q.get("view"))p.set("view","1");if(extra)for(const k in extra)p.set(k,extra[k]);
  document.getElementById("fr").src=`../${a}/?${p}`;draw()}
 function draw(){const el=document.getElementById("acts");el.style.display="contents";
- el.innerHTML=Object.entries(ACTS).map(([k,[e,n]])=>`<button class="act" data-a="${k}" aria-pressed="${cur===k}"><span>${e}</span>${n}</button>`).join("")+`<button class="act rnd" data-r="1"><span>🎲</span>Surprise me</button>`;
+ el.innerHTML=Object.entries(ACTS).map(([k,[e,n]])=>`<button class="act" data-a="${k}" aria-pressed="${cur===k}"><span>${e}</span>${n}</button>`).join("")+`<button class="act rnd" data-r="1"><span>🎲</span>Surprise me</button>`+(window.VSThemes&&VSThemes.videos().length?`<button class="act" data-tv="1" aria-haspopup="true">Theme video</button>`:"");
  el.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>open(b.dataset.a));
+ const tv=el.querySelector("[data-tv]");if(tv)tv.onclick=()=>VSThemes.menu(tv,{loop:true});
  el.querySelector("[data-r]").onclick=()=>{const ks=Object.keys(ACTS);open(ks[Math.floor(Math.random()*ks.length)],{rnd:"1"})}}
 open(cur);
 </script>

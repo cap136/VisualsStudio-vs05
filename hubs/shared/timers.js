@@ -655,9 +655,11 @@ function vids(P){const a=(Array.isArray(P.videos)?P.videos:[]).filter(v=>v&&Stri
  if(P.video&&String(P.video).trim()&&!a.some(v=>v.url===P.video))a.unshift({name:"",url:P.video});return a}
 /* 📚 video library: saved in this browser, picked from in the timer editor */
 const VLK="vs:videoLib";
-function vlib(){try{const a=JSON.parse(localStorage.getItem(VLK)||"[]");return Array.isArray(a)?a.filter(v=>v&&v.url):[]}catch(e){return []}}
-function vlibSave(a){try{localStorage.setItem(VLK,JSON.stringify(a))}catch(e){}}
-function vlibAdd(v){const a=vlib();if(v&&v.url&&!a.some(x=>x.url===v.url)){a.push({name:v.name||"",url:v.url});vlibSave(a)}return a}
+function vlibOwn(){try{const a=JSON.parse(localStorage.getItem(VLK)||"[]");return Array.isArray(a)?a.filter(v=>v&&v.url):[]}catch(e){return []}}
+/* the library also lists every video kept with a theme (🖼️ My themes); those are marked th and are edited in My themes */
+function vlib(){const a=vlibOwn();if(window.VSThemes&&VSThemes.videos){const ids=a.map(v=>ytId(v.url));VSThemes.videos().forEach(v=>{if(!ids.includes(ytId(v.url))){ids.push(ytId(v.url));a.push({name:v.name||v.theme,url:v.url,th:v.theme})}})}return a}
+function vlibSave(a){try{localStorage.setItem(VLK,JSON.stringify(a.filter(v=>!v.th)))}catch(e){}}
+function vlibAdd(v){const a=vlibOwn();if(v&&v.url&&!a.some(x=>x.url===v.url)){a.push({name:v.name||"",url:v.url});vlibSave(a)}return a}
 function vthumb(u){const id=ytId(u);return id?`https://i.ytimg.com/vi/${id}/mqdefault.jpg`:""}
 function choices(P){const v=vids(P),b=(Array.isArray(P.breathe)?P.breathe:[]).filter(k=>BREATHE[k]),n=v.length+b.length+(P.moreSens?1:0);if(!n)return "";
  const vc=v.map((x,i)=>{const id=ytId(x.url),nm=x.name||(v.length>1?"Video "+(i+1):"Watch the video");
@@ -673,6 +675,8 @@ function playMore(){popFrame(HUB+"sensory/?embed=1",true)}
 
 /* ---------- video link: YouTube plays in a pop-up, other links open in a new tab ---------- */
 function ytId(u){u=String(u||"").trim();const m=/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/i.exec(u);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:"")}
+/* a video that plays while the timer runs: P.runVid={url,name,loop} — starts with the timer, pauses with it, stops when it ends or resets */
+function runVid(P){const v=P&&P.runVid;return v&&ytId(v.url)?v:null}
 function playVideo(u){const id=ytId(u);if(!id){try{window.open(u,"_blank","noopener")}catch(e){}return}
  const d=document.createElement("div");d.className="tt-vpop";d.innerHTML=`<div class="tt-vbox"><button type="button" class="tt-vx" aria-label="Close video">✕ Close</button><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe></div>`;
  const close=()=>d.remove();d.onclick=e=>{if(e.target===d||e.target.closest(".tt-vx"))close()};document.body.appendChild(d)}
@@ -756,13 +760,21 @@ function mount(el,P0,mo){mo=mo||{};let P=typeof P0==="string"?find(P0):P0;let r=
   if(a==="next"&&r.idx<S.length){const was=S[r.idx];r.idx++;r.acc=0;r.held=false;if(r.at)r.at=Date.now();if(r.idx>=S.length)r.at=0;onEnd(was,S[r.idx])}
   if(a==="reset"){r=newRun()}
   tick(true)};
- const tick=force=>{if(!el.isConnected){clearInterval(iv);return}if(!P)return;const O=opts(P);
+ const tick=force=>{if(!el.isConnected){clearInterval(iv);if(rvH){rvH.close();rvH=null}return}if(!P)return;const O=opts(P);
   if(P.source!=="day")settle(P,r,O,onEnd);
   const M=model(P,r);
   if(P.source==="day"){if(lastDayCur!==null&&M.cur!==lastDayCur&&M.cur&&(!lastDayCur||M.cur.a!==lastDayCur.a))onEnd(lastDayCur,M.cur);lastDayCur=M.cur}
   const v=el.querySelector(".tt-view");if(v){v.innerHTML=view(P,M,O);const tw=v.querySelector(".tt-tokw");if(tw){const l=+tw.dataset.lit;if(O.tokChime!==false&&el._lit!=null&&l>el._lit&&r.at)ding();el._lit=l}else el._lit=null}
   const g=el.querySelector('[data-t="go"]');if(g){const S=steps(P);g.textContent=r.at?"⏸ Pause":r.idx>=S.length?"↺ Again":(r.acc>0||r.idx>0)?"▶ Keep going":"▶ Start";g.classList.toggle("on",!r.at)}
-  const nb=el.querySelector('[data-t="next"]');if(nb)nb.classList.toggle("hot",!!r.held)};
+  const nb=el.querySelector('[data-t="next"]');if(nb)nb.classList.toggle("hot",!!r.held);
+  runSync()};
+ /* the run-along video follows the timer: play → plays, pause → pauses, done or reset → closes */
+ let rvH=null,rvOn=false;
+ const runSync=()=>{const v=runVid(P);if(!v||!window.VSThemes||!VSThemes.play||!el.isConnected){if(rvH&&!v){rvH.close();rvH=null}return}
+  const on=!!r.at,done=r.idx>=steps(P).length,fresh=!on&&r.acc===0&&r.idx===0;
+  if(on&&!rvOn){if(rvH&&VSThemes.playing()===v.url)rvH.resume();else rvH=VSThemes.play(v.url,{name:v.name||"While the timer runs",loop:v.loop!==false,onClose:()=>{rvH=null}})}
+  else if(!on&&rvOn&&rvH){if(done||fresh){rvH.close();rvH=null}else rvH.pause()}
+  rvOn=on};
  /* click and drag on the timer to set the time (quick timers and routine steps, not "by the clock") */
  const DIAL=["wedge","ring","pie","pizza"],FTDIAL=["wedge","ring","pie","ringpic"];
  let dg=null;
@@ -785,7 +797,7 @@ function mount(el,P0,mo){mo=mo||{};let P=typeof P0==="string"?find(P0):P0;let r=
  el.addEventListener("pointerup",endDrag);el.addEventListener("pointercancel",endDrag);
  const iv=setInterval(()=>tick(),500);
  draw();
- return{set(p){P=typeof p==="string"?find(p):p;r=newRun();draw()},redraw:draw,destroy(){clearInterval(iv)},run:()=>r}}
+ return{set(p){P=typeof p==="string"?find(p):p;r=newRun();if(rvH){rvH.close();rvH=null}rvOn=false;draw()},redraw:draw,destroy(){clearInterval(iv);if(rvH){rvH.close();rvH=null}},run:()=>r}}
 
 /* ---------- publishing presets to every device ---------- */
 function gh(){let tok=jget("td:ghToken",""),repo=jget("td:ghRepo","");if(!repo&&NAME){const p=location.pathname.split("/").filter(Boolean)[0];if(p)repo=NAME+"/"+p}return{tok,repo,auto:jget("td:ghAuto",true),on:!!(tok&&repo)}}
@@ -880,5 +892,5 @@ const css=document.createElement("style");css.textContent=`
 .tt-c .tt-rp .tdpic{font-size:44cqi}
 `;document.head.appendChild(css);
 
-window.TDTimer={playVideo,ytId,BREATHE,vids,vlib,vlibSave,vlibAdd,vthumb,FILLS,FX,WALLS,wall,FONTS,loadFont,mount,presets,savePresets,find,STYLES,USES,OPT_DEF,COLORS,STARTERS,BANK,fromBank,publish,download,gh,uid,model,steps,newRun};
+window.TDTimer={playVideo,ytId,BREATHE,vids,vlib,vlibOwn,vlibSave,vlibAdd,runVid,vthumb,FILLS,FX,WALLS,wall,FONTS,loadFont,mount,presets,savePresets,find,STYLES,USES,OPT_DEF,COLORS,STARTERS,BANK,fromBank,publish,download,gh,uid,model,steps,newRun};
 })();

@@ -9,10 +9,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <script src="../../config.js?v=sync16"></script>
 <script src="../shared/vsset.js?v=sync16"></script>
-<script src="../shared/themes.js?v=sync16"></script>
+<script src="../shared/themes.js?v=yt1"></script>
 <script src="../../pics.js?v=sync16"></script>
 <script src="../shared/daywheel.js?v=sync16"></script>
-<script src="../shared/timers.js?v=fresh2"></script>
+<script src="../shared/timers.js?v=yt1"></script>
 <script src="../shared/lock.js?v=lock1"></script>
 <style>
 /* Visuals Studio (was Timer Studio): build visual timers and routines once, use them everywhere.
@@ -147,6 +147,7 @@ body.run #runT .tt[data-bg=wall]{background:none!important}
 .pc-who{font-weight:900;white-space:nowrap}.pc-who.line{font-weight:700;color:#5d5269;min-width:2in;border-bottom:1.5px solid #1d1626}
 .pc-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.12in;min-height:0}
 .pc-p{width:var(--pw,var(--pic));height:var(--pw,var(--pic));display:grid;place-items:center;margin:0 auto}
+.pc-p{position:relative}.pc-vid{position:absolute;right:4%;bottom:4%;width:30%;max-width:44px;aspect-ratio:1;border-radius:50%;background:rgba(29,22,38,.78);color:#fff;display:grid;place-items:center;font-style:normal;font-size:clamp(10px,2.4vw,20px)}
 .pc-p img{width:100%;height:100%;object-fit:contain}.pc-p .tdpic-emoji{font-size:calc(var(--pw,var(--pic))*.78);line-height:1}
 .pc-p.pc-blank{border:2px dashed #b9aecb;border-radius:.12in}
 .pc-w{font-size:var(--fs);font-weight:900;text-align:center;line-height:1.15}
@@ -178,6 +179,7 @@ body.btmode #vPv,body.btmode #ed,body.btmode #visSide,body.btmode #cbSide,body.b
 .L-cbc{--pic:3in;--fs:22pt;--hs:16pt}
 .pp.bw img,.pp.bw .tdpic-emoji{filter:grayscale(1) contrast(1.15)}.pp.bw .pc-t{background:#fff;border:2px solid #1d1626}.pp.bw .pc-num{color:#1d1626}
 .cbt img.tdpic{width:34px;height:34px;object-fit:contain;display:block;margin:0 auto}
+.vcard .vth{display:block;font-size:11px;color:var(--mute,#6b6478);font-weight:800;padding:0 4px 3px}
 .vlib{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
 .vcard{position:relative;border:2px solid var(--line,#e4dcef);border-radius:14px;background:#fff;overflow:hidden}.vcard.on{border-color:#1d1626;box-shadow:0 0 0 3px #ffcf3f}
 .vpick{display:flex;flex-direction:column;width:100%;border:0;background:none;padding:6px;gap:4px;text-align:left;font:800 12.5px Nunito,sans-serif;cursor:pointer;line-height:1.2}
@@ -386,14 +388,17 @@ function drawEd(){
   <div class="qstep"><button class="btn" data-qd="-1" aria-label="One minute less">−</button><label class="qval"><input type="number" min="0.25" step="0.25" max="600" data-f="min" value="${esc(m)}" aria-label="Minutes"><span>min</span></label><button class="btn" data-qd="1" aria-label="One minute more">＋</button></div>
   <div class="qchips">${[1,2,3,5,10,15,20,30].map(x=>`<button data-qm="${x}" aria-pressed="${m===x}">${x}</button>`).join("")}</div>${sw?"</div>":""}
   <h4 style="margin-top:14px">🏷️ What's it for?</h4><div class="row"><button class="picb big" data-pk="main" aria-label="Change the picture">${pic(p.pic||"⏱️")}<em>Picture</em></button><label class="f" style="flex:1">Words on the timer<input type="text" data-f="label" value="${esc(p.label||"")}" placeholder="Work time, Clean up, Timer…"></label></div>
-  <details class="qthen" ${T.vids(p).length||(p.breathe||[]).length||p.moreSens||vlibEd||T.vlib().length?"open":""}><summary>🧘 Calm choices <small>(optional: videos like body scans, breathing tools, more sensory tools)</small></summary>
+  <details class="qthen" ${T.vids(p).length||(p.breathe||[]).length||p.moreSens||vlibEd||p.runVid||T.vlib().length?"open":""}><summary>🧘 Calm choices <small>(optional: videos like body scans, breathing tools, more sensory tools)</small></summary>
    <p class="note" style="margin:6px 0">Each one shows as a card under the timer to pick. YouTube plays in a pop-up; other links open in a new tab. Your video library is saved in this browser and shared by all your timers.</p>
    <h4 style="margin:8px 0 4px">🎬 Videos <small class="note">(tap to put on this timer)</small></h4>
    ${(()=>{const on=T.vids(p).map(v=>v.url);T.vids(p).forEach(v=>T.vlibAdd(v));const L=T.vlib();
-    return `<div class="vlib">${L.map((v,i)=>{const th=T.vthumb(v.url),sel=on.includes(v.url);return `<div class="vcard ${sel?"on":""}"><button class="vpick" data-vpick="${i}" aria-pressed="${sel}" title="${esc(v.url)}">${th?`<img src="${th}" alt="" loading="lazy">`:`<span>🔗</span>`}<b>${esc(v.name||"Video")}</b>${sel?`<em>✓ On timer</em>`:""}</button>${vlibEd?`<button class="vdel" data-vlibdel="${i}" aria-label="Remove from library">✕</button>`:""}</div>`}).join("")}
+    return `<div class="vlib">${L.map((v,i)=>{const th=T.vthumb(v.url),sel=on.includes(v.url);return `<div class="vcard ${sel?"on":""}"><button class="vpick" data-vpick="${i}" aria-pressed="${sel}" title="${esc(v.url)}">${th?`<img src="${th}" alt="" loading="lazy">`:`<span>🔗</span>`}<b>${esc(v.name||"Video")}</b>${sel?`<em>✓ On timer</em>`:""}</button>${v.th?`<small class="vth">${esc(v.th)} theme</small>`:""}${vlibEd&&!v.th?`<button class="vdel" data-vlibdel="${i}" aria-label="Remove from library">✕</button>`:""}</div>`}).join("")}
      <button class="vcard vadd" id="vAddOpen"><span>＋</span><b>Add a video</b></button></div>
      <div id="vAddForm" class="vform" hidden><label class="f">Name<input type="text" id="vName" placeholder="Body scan for kids"></label><label class="f">YouTube link<input type="url" id="vUrl" placeholder="https://www.youtube.com/watch?v=…"></label><div class="row"><button class="btn sm" id="vAddGo">＋ Add to library and timer</button><button class="btn sm gh" id="vAddX">Cancel</button></div></div>
-     ${L.length?`<button class="btn sm gh" id="vLibEd" style="margin-top:6px">${vlibEd?"✓ Done":"✏️ Edit library"}</button>`:""}`})()}
+     ${L.length?`<button class="btn sm gh" id="vLibEd" style="margin-top:6px">${vlibEd?"✓ Done":"✏️ Edit library"}</button>`:""}
+     <h4 style="margin:12px 0 4px">Play while the timer runs <small class="note">(starts with the timer, pauses with it, stops when it's done)</small></h4>
+     <div class="row"><select id="rvSel" aria-label="Video to play while the timer runs" style="flex:1;min-width:180px"><option value="">No video</option>${L.filter(v=>T.ytId(v.url)).map(v=>`<option value="${esc(v.url)}" ${p.runVid&&T.ytId(p.runVid.url)===T.ytId(v.url)?"selected":""}>${esc((v.name||"Video")+(v.th?" ("+v.th+" theme)":""))}</option>`).join("")}</select>
+     ${p.runVid&&p.runVid.url?`<label class="chk" style="margin:0"><input type="checkbox" id="rvLoop" ${p.runVid.loop!==false?"checked":""}> Repeat it</label>`:""}</div>`})()}
    <h4 style="margin:12px 0 4px">🌬️ Breathing tools <small class="note">(watch &amp; listen, hold-to-blow, or microphone: the mic is optional)</small></h4>
    <div class="qchips" style="flex-wrap:wrap">${Object.entries(T.BREATHE).map(([k,[n,e]])=>`<button data-brk="${k}" aria-pressed="${(p.breathe||[]).includes(k)}">${e} ${esc(n)}</button>`).join("")}</div>
    <label class="row" style="margin-top:10px;gap:6px;font-weight:800"><input type="checkbox" id="moreSens" ${p.moreSens?"checked":""}> 🌈 Add a <b>More sensory tools</b> button (bottle, slime, tray, bin)</label></details>
@@ -510,6 +515,8 @@ function bindEd(){const p=P();const ed=$("#ed");
  ed.querySelectorAll("[data-vlibdel]").forEach(b=>b.onclick=()=>{const L=T.vlib(),v=L[+b.dataset.vlibdel];if(!v)return;T.vlibSave(L.filter(x=>x!==v));p.videos=T.vids(p).filter(x=>x.url!==v.url);p.video="";save();refresh(false);drawEd()});
  const le=ed.querySelector("#vLibEd");if(le)le.onclick=()=>{vlibEd=!vlibEd;drawEd()};
  const vf=ed.querySelector("#vAddForm"),vo=ed.querySelector("#vAddOpen");if(vo)vo.onclick=()=>{vf.hidden=false;ed.querySelector("#vName").focus()};
+ const rvs=ed.querySelector("#rvSel");if(rvs)rvs.onchange=()=>{const v=T.vlib().find(x=>x.url===rvs.value);p.runVid=v?{url:v.url,name:v.name||"",loop:!p.runVid||p.runVid.loop!==false}:null;save();refresh(false);drawEd()};
+ const rvl=ed.querySelector("#rvLoop");if(rvl)rvl.onchange=()=>{if(p.runVid){p.runVid.loop=rvl.checked;save();refresh(false)}};
  const vx=ed.querySelector("#vAddX");if(vx)vx.onclick=()=>{vf.hidden=true};
  const vg=ed.querySelector("#vAddGo");if(vg)vg.onclick=()=>{const url=ed.querySelector("#vUrl").value.trim(),name=ed.querySelector("#vName").value.trim();if(!url){ed.querySelector("#vUrl").focus();return}
   T.vlibAdd({name,url});const a=T.vids(p);if(!a.some(x=>x.url===url))a.push({name,url});p.videos=a;p.video="";save();refresh(false);drawEd()};
@@ -653,7 +660,7 @@ const rowK=(n,c)=>{const r=Math.ceil(n/Math.max(1,c));return r<=1?1:r===2?.68:r=
 function cols(n,lay){if(lay==="strip")return Math.min(n,6);if(lay==="full")return n<=3?n:n===4?2:3;if(lay==="half")return Math.min(n,n<=4?n:4);return n<=2?n:n<=4?2:3}
 function prCard(p,who,lay){const d=prData(p),O=d.O,F=(T.FONTS[O.textFont]||[])[1]||"";
  const tx=s=>{s=String(s??"");return esc(O.textCase==="upper"?s.toUpperCase():O.textCase==="lower"?s.toLowerCase():s)};
- const P=v=>v?`<div class="pc-p">${window.TDPics?TDPics.html(v,"tdpic"):esc(v)}</div>`:`<div class="pc-p pc-blank"></div>`;
+ const P=v=>v?`<div class="pc-p">${window.TDPics?TDPics.html(v,"tdpic"):esc(v)}${ed&&window.VSThemes&&VSThemes.isVid(v)?`<i class="pc-vid" aria-label="Plays a video">▶</i>`:""}</div>`:`<div class="pc-p pc-blank"></div>`;
  const mn=m=>PR.mins&&m?`<small class="pc-min">${fmtMin(m)}</small>`:"";
  const head=`<div class="pc-h"><b>${esc(p.emoji||"")} ${tx(p.name||"")}</b>${who?`<span class="pc-who">${esc(who)}</span>`:PR.nameLine?`<span class="pc-who line">Name:</span>`:""}</div>`;
  let body="";
@@ -706,7 +713,7 @@ const CBANK_C={"Activities":"✏️ Work|📖 Read|🧮 Math|✍️ Write|🎨 A
 const CBANK=Object.assign({},window.VS&&VS.pack()==="farm"?CBANK_F:CBANK_C,window.VS&&VS.holiday&&VS.holiday()?{"🎄 Holiday":"🎄 Tree|🎅 Santa|🦌 Reindeer|⛄ Snowman|🎁 Present|🍪 Cookie|🕎 Menorah|🧦 Stocking|🔔 Bell|⭐ Star|❄️ Snow|🛷 Sled|🧣 Scarf|🧤 Mittens|☕ Cocoa|🎶 Songs"}:{});
 let CB=null,cbAct=0,cbGrp=Object.keys(CBANK)[0],cbSym=false;
 /* 🖼️ My themes show up as picture groups */
-if(window.VSThemes)VSThemes.load().then(ts=>{let any=0;ts.forEach(t=>{if(t.pics.length){CBANK["🖼️ "+t.name]=t.pics.map(p=>p.src+" "+(p.name||"").replace(/\|/g," ")).join("|");any=1}});if(any&&document.body.classList.contains("cbmode"))cbDraw()});
+if(window.VSThemes)VSThemes.load().then(ts=>{let any=0;ts.forEach(t=>{const items=t.pics.map(p=>p.src+" "+(p.name||"").replace(/\|/g," ")).concat((t.videos||[]).map(v=>VSThemes.thumb(v.url)+" "+(v.name||"Video").replace(/\|/g," ")));if(items.length){CBANK["🖼️ "+t.name]=items.join("|");any=1}});if(any&&document.body.classList.contains("cbmode"))cbDraw()});
 const CBP={layout:"full",copies:1,bw:false,cut:false,nameLine:false,per:3};
 const CBMAX={ch:9,cards:12};
 function cbNew(type,cnt){const old=CB&&CB.slots||[];const n=CBMAX[type]?Math.max(2,Math.min(CBMAX[type],cnt||(CB&&CB.type===type?old.length:CBT[type][2]))):CBT[type][2];CB={type,title:CB&&CB.title||"",heads:CB&&CB.heads||["First","Then","Next"],slots:Array.from({length:n},(_,i)=>old[i]||{pic:"",what:""})};if(cbAct>=n)cbAct=0}
@@ -727,7 +734,9 @@ function cbNextEmpty(from){const S=CB.slots;for(let k=1;k<=S.length;k++){const j
 function cbPreview(){$("#cbStage").innerHTML=cbHTML(true);$("#cbName").textContent=CB.type==="ch"?CB.slots.length+" choices":CBT[CB.type][1]}
 $("#cbStage").addEventListener("click",e=>{const t=e.target.closest("[data-slot]");if(!t)return;
  /* locked: a student taps a box to choose it */
- if(document.body.classList.contains("cblock")){const was=t.classList.contains("chosen");$("#cbStage").querySelectorAll(".chosen").forEach(x=>x.classList.remove("chosen"));if(!was)t.classList.add("chosen");return}
+ if(document.body.classList.contains("cblock")){const was=t.classList.contains("chosen");$("#cbStage").querySelectorAll(".chosen").forEach(x=>x.classList.remove("chosen"));if(!was)t.classList.add("chosen");
+  /* a video box plays its video when it's picked */
+  const sl=CB.slots[+t.dataset.slot];if(!was&&sl&&window.VSThemes&&VSThemes.isVid(sl.pic))VSThemes.play(sl.pic,{name:sl.what||"Video"});return}
  cbPick(+t.dataset.slot)});
 $("#cbFs").onclick=()=>{if(!window.VSLock)return;const B=document.body;
  VSLock.init({cls:"cblock",onLock:v=>{if(!v&&!B.classList.contains("vsfs"))B.classList.remove("cbfs");cbPreview()},onExit:()=>{if(!VSLock.locked())B.classList.remove("cbfs");cbPreview()}});
