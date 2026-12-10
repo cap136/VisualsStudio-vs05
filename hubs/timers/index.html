@@ -202,6 +202,72 @@ body.cbfs.cblock main{grid-template-columns:1fr!important}
 body.cbfs.cblock #cbStage{--pic:min(34vh,340px);--fs:38px;--hs:26px}
 .cbprev [data-slot].chosen{outline:7px solid #2bb673!important;outline-offset:-7px;background:#eafaf1}
 @media(max-width:760px){body.cbfs main{grid-template-columns:1fr!important}body.cbfs #cbEd{grid-column:auto!important;margin-top:0}}
+
+/* ---------- v17 calmer layout (like the cookbook): line icons, quiet side menu, editor in a floating box ---------- */
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+body{background:#f6f2fa}
+header{padding:12px 18px}header h1{font-size:24px}header>.note,body.share header>.shonly{display:none!important}
+header .btn{border:0;background:transparent;box-shadow:none;color:var(--mute)}header .btn:hover,header .btn[aria-pressed=true]{background:#fff;color:var(--ink)}
+.topName{border:1px solid var(--line);box-shadow:none;border-radius:999px;padding:2px 14px}.topName h2{font-size:18px}
+.box{border:0;border-radius:18px;box-shadow:0 1px 2px rgba(29,22,38,.06),0 8px 24px rgba(29,22,38,.06)}
+.btn{border:1px solid var(--line);font-weight:800;box-shadow:0 1px 2px rgba(29,22,38,.06)}.btn.gh{border-color:var(--line)}
+.btn.pri{border-color:var(--accent)}.btn.yel{border-color:#e9b92a}
+main{grid-template-columns:232px minmax(0,1fr)}
+body.cbmode main{grid-template-columns:232px minmax(0,1fr) 400px}
+body.sideMin main{grid-template-columns:46px minmax(0,1fr)}body.sideMin.cbmode main{grid-template-columns:46px minmax(0,1fr) 400px}
+@media(max-width:1180px){body.cbmode main{grid-template-columns:220px minmax(0,1fr)}body.cbmode #cbEd{grid-column:2}}
+@media(max-width:760px){main,body.cbmode main,body.sideMin main{grid-template-columns:1fr}body.cbmode #cbEd{grid-column:auto}}
+/* side menu */
+.side{padding:10px}
+.sideTg{font-size:11px;margin:-2px 0 4px auto}
+.modes{display:flex;flex-direction:column;flex-wrap:nowrap;gap:1px;background:none;padding:0;margin:0 0 6px;border-radius:0}
+.modes>*{flex:none!important}
+.modes button,.modes .modelink{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;border:0;background:none;border-radius:10px;padding:7px 10px;min-height:36px;font-weight:800;font-size:14px;color:var(--ink);text-align:left;box-shadow:none!important}
+.modes button:hover,.modes .modelink:hover{background:#f6f2fa}
+.modes button[aria-pressed=true]{background:var(--soft);color:var(--accent)}
+.modes .ic{color:var(--mute)}.modes button[aria-pressed=true] .ic{color:var(--accent)}
+#visSide{border-top:1px solid var(--line);padding-top:10px}
+.findrow{display:flex;gap:6px;margin-bottom:8px;align-items:center}
+.findrow input[type=search]{flex:1;min-width:0;margin:0;border:1px solid var(--line);border-radius:10px;background:#faf8fd;min-height:36px}
+.findrow .btn{min-height:36px;padding:3px 10px;white-space:nowrap}
+.side .list{gap:2px}
+.fold{border:0;background:none;border-radius:8px;padding:5px 6px;min-height:32px;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:900;margin-top:4px}
+.fold:hover{background:#f6f2fa}
+.fold[aria-expanded=true]{border:0;background:none;color:var(--ink)}
+.fold .fe{display:none}.fold .ar{font-size:9px}
+.fold .n{background:var(--soft);font-size:11px;padding:0 7px}
+.fbody{gap:1px;padding:0 0 4px;border-left:0;margin-left:0}
+.side .li{border:0;border-radius:10px;padding:5px 8px;min-height:38px;background:none;gap:9px}
+.side .li:hover{background:#f6f2fa}
+.side .li[aria-current=true]{background:var(--soft);box-shadow:inset 3px 0 0 var(--accent)}
+.side .li .e{font-size:19px;width:24px}.side .li b{font-size:14px;font-weight:800}.side .li small{display:none}
+.lib .li.rm{border:0}.lib .add{border:1px solid var(--line);min-height:30px;padding:2px 8px;border-radius:8px}
+.fsec{margin:14px 6px 2px;font-size:11px}
+.listTg{border:0;font-size:12px;color:var(--mute);text-align:left;padding:2px 6px;margin:0 0 4px}
+/* preview header */
+.pvbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.pvbar h2{margin:0;flex:1;min-width:0}
+.pvbar .btn{gap:6px}
+#edMode[aria-pressed=false]{color:var(--mute)}
+#edMode .dot{width:8px;height:8px;border-radius:50%;background:#c9bfd6}#edMode[aria-pressed=true] .dot{background:#2bb673}
+/* the editor: a floating box. Drag the bar to move it, Smaller folds it up, double-tap the bar to put it back on the right */
+#ed{position:fixed;z-index:500;right:18px;top:84px;width:min(400px,calc(100vw - 16px));max-height:calc(100vh - 100px);display:none;flex-direction:column;padding:0;overflow:hidden;box-shadow:0 14px 40px rgba(29,22,38,.22),0 2px 6px rgba(29,22,38,.08)}
+body.edopen:not(.cbmode):not(.btmode):not(.pgmode):not(.setmode) #ed{display:flex}
+/* docked on the right (not moved): the page makes room for it so nothing hides under it */
+@media(min-width:1181px){body.edopen.eddock:not(.cbmode):not(.btmode):not(.pgmode):not(.setmode) main{padding-right:436px}}
+#ed{top:58px}
+#ed .edbar{display:flex;align-items:center;gap:6px;padding:8px 10px 8px 12px;border-bottom:1px solid var(--line);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;background:#fbf9fd}
+#ed .edbar:active{cursor:grabbing}
+#ed .edbar .grip{color:#b8aec6;display:flex}#ed .edbar b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+#ed .edbar button{border:0;background:#efe7fb;border-radius:9px;padding:4px 10px;font-size:12.5px;font-weight:800;min-height:30px}
+#ed .edbody{overflow:auto;padding:12px 14px 16px;flex:1;min-height:0}
+#ed.min .edbody{display:none}#ed.min{max-height:none}
+.etabs{background:none;border-bottom:1px solid var(--line);border-radius:0;padding:0;gap:0;margin:12px 0}
+.etabs button{border-radius:0;min-height:38px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}
+.etabs button[aria-selected=true]{background:none;box-shadow:none;color:var(--ink);border-bottom-color:var(--accent)}
+#ed .wordsx{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}#ed .wordsx>summary{font-weight:900;cursor:pointer;padding:6px 0;color:var(--ink)}
+#ed .wordsx>summary small{color:var(--mute);font-weight:700}
+@media(max-width:760px){#ed{left:0!important;right:0!important;top:auto!important;bottom:0;width:auto;max-height:70vh;border-radius:18px 18px 0 0}}
+.edpop{border:0;box-shadow:0 12px 34px rgba(29,22,38,.28)}
 </style>
 </head>
 <body>
@@ -297,7 +363,7 @@ let L=T.presets();if(SHARE)L=L.filter(p=>p.source!=="day");
 /* Disappearing dots is now part of Token board (Disappear) */
 L.forEach(p=>{if(p.style==="dots"){const o=p.opts||{};p.style="tokens";p.opts=Object.assign({},o,{tokens:o.dots||10,token:o.dot||"🔵",tokDir:"remove",tokEmpty:"outline"});p._moved=1}});let cur=(q.get("id")&&L.find(p=>p.id===q.get("id")))?q.get("id"):(L[0]&&L[0].id);
 const P=()=>L.find(p=>p.id===cur);
-let live=null,bankGroup="All",edTab="what",famF="All",kindF="all",findQ="";
+let wordsOpen=false;let live=null,bankGroup="All",edTab="what",famF="All",kindF="all",findQ="";
 const save=()=>{T.savePresets(L);pubNote()};
 /* ---------- sort timers by student, class and subject ----------
    classes and subjects are saved with the timer; student names stay in this browser only (never published) */
@@ -334,14 +400,14 @@ function drawList(){
  const tf=$("#tagF"),tg=TAGK.map(([k,e,n])=>{const a=allTags(k);return a.length?`<optgroup label="${e} ${n}">${a.map(v=>`<option value="${esc(k+":"+v)}">${e} ${esc(v)}</option>`).join("")}</optgroup>`:""}).join("");
  tf.innerHTML=`<option value="">📂 Everything</option>${tg}`;tf.value=tagF;if(tf.value!==tagF){tagF="";tf.value=""}tf.hidden=!tg;
  const q=findQ.trim().toLowerCase(),hit=n=>!q||(n||"").toLowerCase().includes(q);
- const bar=(key,e,n,count,body)=>{const open=q?count>0:folds.has(key);if(q&&!count)return "";return `<button type="button" class="fold" data-fold="${esc(key)}" aria-expanded="${open}"><span class="ar">▶</span><span>${e}</span><span>${esc(n)}</span><span class="n">${count}</span></button>${open?`<div class="fbody">${body()}</div>`:""}`};
+ const bar=(key,e,n,count,body)=>{const open=q?count>0:folds.has(key);if(q&&!count)return "";return `<button type="button" class="fold" data-fold="${esc(key)}" aria-expanded="${open}"><span class="ar">▶</span><span class="fe">${e}</span><span>${esc(n)}</span><span class="n">${count}</span></button>${open?`<div class="fbody">${body()}</div>`:""}`};
  let h="";
  KINDS.forEach(([k,e,n])=>{const mine=L.filter(p=>p.source===k);if(k==="day"&&!mine.length)return;const its=mine.filter(p=>hasTag(p,tagF)&&hit(p.name));
   h+=bar("m:"+k,e,n,its.length,()=>its.map(p=>`<button class="li" data-id="${p.id}" aria-current="${p.id===cur}"><span class="e">${esc(p.emoji||"⏱️")}</span><span><b>${esc(p.name||"Untitled")}</b><small>${esc((T.STYLES[p.style]||{}).n||"")}</small></span></button>`).join("")||`<p class="note" style="margin:4px 0">${tagF?`Nothing for ${esc(splitTag(tagF)[1])} yet.`:"Nothing yet."} Tap ＋ New, or open a ready-made folder below and tap ＋.</p>`)});
  const BK=T.BANK.filter(b=>!(VSS.hideBank||[]).includes(b.g)&&!(SHARE&&b.source==="day")),have=new Set(L.map(p=>p.name)),G=[...new Set(BK.map(b=>b.g))];
  let bh="";G.forEach(g=>{const its=BK.filter(b=>b.g===g&&hit(b.name));
   bh+=bar("b:"+g,"📁",g,its.length,()=>its.map(b=>{const i=T.BANK.indexOf(b),hv=have.has(b.name);return `<div class="lib"><button class="li rm" data-try="${i}" title="Tap to try it in the preview"><span class="e">${esc(b.emoji)}</span><span><b>${esc(b.name)}</b><small>${bankMeta(b)}</small></span></button><button class="add ${hv?"have":""}" data-add="${i}" title="${hv?"Already in your list · tap to add another copy":"Add to my list"}" aria-label="${hv?"Add another copy of":"Add"} ${esc(b.name)}">${hv?"✓":"＋"}</button></div>`}).join("")+(its.length>1?`<button class="btn sm gh" data-addall="${esc(g)}" style="align-self:flex-start">＋ Add all ${its.length}</button>`:""))});
- if(bh)h+=`<div class="fsec">📚 Ready-made</div>`+bh;
+ if(bh)h+=`<div class="fsec">Ready-made</div>`+bh;
  $("#list").innerHTML=h||`<p class="note">Nothing matches.</p>`;
  $("#listTg").hidden=!folds.size||!!q;
  const L2=$("#list");
@@ -376,7 +442,7 @@ function drawBank(){
 }
 let vlibEd=false;
 function drawEd(){
- const p=P();if(!p){$("#ed").innerHTML=`<p class="note">Make a timer with ＋ New timer.</p>`;return}
+ const p=P();if(!p){$("#ed").innerHTML=edBar("Edit")+`<div class="edbody"><p class="note">Make a timer with + New.</p></div>`;return}
  const O=Object.assign({},T.OPT_DEF,p.opts||{});const uses=T.USES[p.style]||[];
  const fams={};Object.entries(T.STYLES).forEach(([k,s])=>{(fams[s.fam]=fams[s.fam]||[]).push([k,s])});
  const chk=(k,l)=>`<label class="chk"><input type="checkbox" data-ck="${k}" ${O[k]?"checked":""}> ${l}</label>`;
@@ -408,7 +474,7 @@ function drawEd(){
   ${chk("autoNext","Move to the next step by itself when time is up (off = wait for Next step)")}`;
  const ST=T.STYLES[p.style]||{};const FAMS=["All",...new Set(Object.values(T.STYLES).filter(x=>!x.hidden&&!(VSS.hideFam||[]).includes(x.fam)).map(x=>x.fam))];
  const looks=Object.entries(T.STYLES).filter(([k,x])=>!x.hidden&&!(VSS.hideFam||[]).includes(x.fam)&&(famF==="All"||x.fam===famF));
- const TABS=[["what","What"],["look","Look"],["words","Aa Words"],["extra","Extras"]];
+ const TABS=[["what","What"],["look","Look"],["extra","Extras"]];if(edTab==="words"){edTab="look";wordsOpen=true}
  const OPTS=` ${uses.includes("face")?sel("face","Wedge size",[["fit","Whole circle = this activity"],["60","60-minute face (like a Time Timer)"]]):""}
  ${uses.includes("ticks")?sel("ticks","Ticks",[["auto","Show ticks"],["none","No ticks"]]):""}
  ${uses.includes("count")?sel("count","How many activities/steps to show",[["all","All of them"],["1","1 (now)"],["2","2"],["3","3"],["4","4"],["5","5"],["6","6"]]):""}
@@ -449,7 +515,7 @@ ${uses.includes("tokens")?`<div class="tokbox">
   <div class="grp"><h4>Change the look</h4>  <div class="famchips">${FAMS.map(f=>`<button data-fam="${esc(f)}" aria-pressed="${famF===f}">${esc(f)}</button>`).join("")}</div>
   <div class="styles">${looks.map(([k,x])=>`<button class="sty" data-sty="${k}" aria-pressed="${p.style===k}" title="${esc(x.d)}"><span>${x.e}</span>${esc(x.n)}</button>`).join("")}</div>
 </div>`;
- if(edTab==="words")body=`<div class="grp"><h4>Font</h4><div class="fonts">${Object.entries(T.FONTS).map(([k,[n,f]])=>`<button data-font="${k}" aria-pressed="${O.textFont===k}" style="font-family:${esc(f)}"><b>${esc(n)}</b><span>Work, then break</span></button>`).join("")}</div></div>
+ if(edTab==="look")body+=`<details class="wordsx" id="edWords" ${wordsOpen?"open":""}><summary>Words <small>font, sizes, color, capitals</small></summary><div class="grp"><h4>Font</h4><div class="fonts">${Object.entries(T.FONTS).map(([k,[n,f]])=>`<button data-font="${k}" aria-pressed="${O.textFont===k}" style="font-family:${esc(f)}"><b>${esc(n)}</b><span>Work, then break</span></button>`).join("")}</div></div>
   <div class="grp"><h4>Sizes of words and pictures</h4>
    <div class="szr"><span class="szl"><b>Top words</b><small>${p.style==="firstthen"?esc((O.w1||"First")+" / "+(O.w2||"Then")):"The label above the timer"}</small></span><span style="font-size:12px;font-weight:900">A</span><input type="range" min="0.5" max="2.5" step="0.1" data-sz="textSizeTop" value="${O.textSizeTop}" aria-label="Top words size"><span style="font-size:22px;font-weight:900">A</span><output data-szo="textSizeTop">${Math.round(O.textSizeTop*100)}%</output></div>
    <div class="szr"><span class="szl"><b>Picture words</b><small>${p.style==="firstthen"?"Work, Break…":"Words with the pictures"}</small></span><span style="font-size:12px;font-weight:900">A</span><input type="range" min="0.5" max="2.5" step="0.1" data-sz="textSize" value="${O.textSize}" aria-label="Picture words size"><span style="font-size:22px;font-weight:900">A</span><output data-szo="textSize">${Math.round(O.textSize*100)}%</output></div>
@@ -460,7 +526,7 @@ ${uses.includes("tokens")?`<div class="tokbox">
   <div class="grp"><h4>Capitals</h4><div class="seg">${[["none","Aa As typed"],["upper","AA ALL CAPS"],["lower","aa lowercase"]].map(([v,t])=>`<button data-tcase="${v}" aria-pressed="${O.textCase===v}">${t}</button>`).join("")}</div></div>
   ${p.style==="firstthen"?`<div class="grp"><h4>Card titles</h4><div class="row"><label class="f" style="flex:1">Left card<input type="text" data-wtxt="w1" value="${esc(O.w1)}" placeholder="First"></label><label class="f" style="flex:1">Right card<input type="text" data-wtxt="w2" value="${esc(O.w2)}" placeholder="Then"></label></div><div class="row" style="margin-top:6px">${[["First","Then"],["Now","Next"],["Work","Break"],["Primero","Después"]].map(([a,b])=>`<button class="btn sm gh" data-wpair="${a}|${b}">${a} / ${b}</button>`).join("")}</div></div>`:""}
   ${uses.includes("names")?`<div class="grp"><h4>Show</h4>${chk("names","Words under the pictures")}${chk("pics","Pictures")}</div>`:""}
-  <p class="note">Change the words themselves on the <b>What</b> tab, or tap them in the preview.</p>`;
+  <p class="note">Change the words themselves on the <b>What</b> tab, or tap them in the preview.</p></details>`;
  if(edTab==="extra")body=`${p.source==="manual"?`<div class="grp"><h4>➡️ Then… <small class="note">(optional: show what comes next, like a break)</small></h4><div class="row" style="margin-top:6px"><button class="picb big" data-pk="then" aria-label="Change the next picture">${p.then&&p.then.pic?pic(p.then.pic):"➕"}<em>${p.then&&p.then.pic?"Picture":"Add"}</em></button><label class="f" style="flex:1">What comes next<input type="text" data-f="then" value="${esc((p.then||{}).what||"")}" placeholder="Break"></label></div></div>`:""}<div class="grp"><h4>Show around the timer</h4>${chk("label","What it's for (picture and words) on top")}${chk("digits","Minutes:seconds left")}${chk("next","What's next")}${p.source!=="day"?chk("controls","Start / Pause buttons"):""}</div>
   <div class="grp"><h4>Sounds</h4>${chk("chime","Chime when time is up")}${chk("speak","Say the next step out loud")}</div>
   <div class="grp"><h4>✨ Sensory effects</h4><p class="note" style="margin:0 0 6px">Gentle motion behind the timer, on any look. Breathing glow follows a slow 4 in, 4 out breath.</p><div class="seg" style="flex-wrap:wrap">${Object.entries(T.FX||{}).map(([k,[n,e]])=>`<button data-sel2="fx" data-v="${k}" aria-pressed="${(O.fx||"none")===k}">${e} ${n}</button>`).join("")}</div>
@@ -470,15 +536,17 @@ ${uses.includes("tokens")?`<div class="tokbox">
    <div class="row" style="margin-top:6px"><label class="f">Size<input type="range" min="0.7" max="1.8" step="0.1" data-num="size" value="${O.size}"></label>${T.wall&&T.wall(O)?"":sel("runBg","Full-screen background",[["","Cream"],["white","White"],["sky","Sky"],["lavender","Lavender"],["chalk","Chalkboard"],["dark","Night"]])}</div></div>
   <details class="more"><summary>Warning color</summary><label class="f">Change color when this many minutes are left (0 = off)<input type="number" min="0" max="60" step="0.5" data-num="warn" value="${O.warn}" style="width:90px"></label>${sw("warnColor")}</details>
   <div class="grp"><h4>This ${p.source==="routine"?"routine":"timer"}</h4><div class="row"><button class="btn" id="dup">⧉ Duplicate</button><button class="btn" id="del">🗑 Delete</button></div></div>`;
- $("#ed").innerHTML=`<div class="row" style="flex-wrap:nowrap"><button class="picb" id="emo" title="Change icon" aria-label="Change icon">${esc(p.emoji||"⏱️")}</button><input type="text" id="nm" value="${esc(p.name||"")}" aria-label="Name" style="flex:1;min-width:0;font-weight:900;font-size:18px"></div>
- <div class="etabs" role="tablist">${TABS.map(([k,n])=>`<button role="tab" data-tab="${k}" aria-selected="${edTab===k}">${n}</button>`).join("")}</div>${body}`;
+ const sc=$("#ed .edbody")?$("#ed .edbody").scrollTop:0;
+ $("#ed").innerHTML=edBar(p.name||"Edit")+`<div class="edbody"><div class="row" style="flex-wrap:nowrap"><button class="picb" id="emo" title="Change icon" aria-label="Change icon">${esc(p.emoji||"⏱️")}</button><input type="text" id="nm" value="${esc(p.name||"")}" aria-label="Name" style="flex:1;min-width:0;font-weight:900;font-size:18px"></div>
+ <div class="etabs" role="tablist">${TABS.map(([k,n])=>`<button role="tab" data-tab="${k}" aria-selected="${edTab===k}">${n}</button>`).join("")}</div>${body}</div>`;
+ $("#ed .edbody").scrollTop=sc;const wx=$("#edWords");if(wx)wx.ontoggle=()=>{wordsOpen=wx.open};
  /* runBg lives on the preset itself */
  const rb=$('[data-sel="runBg"]');if(rb){rb.value=p.runBg||"";rb.onchange=()=>{p.runBg=rb.value;save();updLinks()}}
  bindEd();
 }
 function bindEd(){const p=P();const ed=$("#ed");
  $("#nm").oninput=e=>{p.name=e.target.value;save();drawList();$("#pvName").textContent=p.name||"Preview"};
- ed.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{edTab=b.dataset.tab;drawEd()});
+ ed.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{edTab=b.dataset.tab;const eb=$("#ed .edbody");drawEd();if(eb)$("#ed .edbody").scrollTop=0});
  ed.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const k=b.dataset.tg,v=b.dataset.tv,c=tagsOf(p)[k];setTags(p,k,c.includes(v)?c.filter(x=>x!==v):[...c,v]);drawList();drawEd()});
  ed.querySelectorAll("[data-tnew]").forEach(i=>i.onchange=()=>{const v=i.value.replace(/\s+/g," ").trim().slice(0,30);if(!v)return;const k=i.dataset.tnew;setTags(p,k,[...new Set([...tagsOf(p)[k],v])]);drawList();drawEd();const n=document.querySelector(`[data-tnew="${k}"]`);if(n)n.focus()});
  ed.querySelectorAll("[data-font]").forEach(b=>{T.loadFont(b.dataset.font);b.onclick=()=>setOpt("textFont",b.dataset.font,true)});
@@ -545,7 +613,7 @@ function updLinks(){const p=P();if(!p)return;const base=location.href.split(/[?#
  const s=new URL(base);s.searchParams.set("run",p.id);s.searchParams.set("lock","1");try{const pn=window.VS&&VS.get().pin;if(pn)s.searchParams.set("k",pn)}catch(e){}if(SHARE)s.searchParams.set("share","1");$("#copy").dataset.url=s.toString()+pk}
 $("#copy").onclick=()=>{const u=$("#copy").dataset.url;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{$("#copied").textContent=`✓ ${TM.link} copied. They only see the timer, not the Studio.`}).catch(()=>prompt("Copy this link:",u))};
 
-$("#new").onclick=()=>{edTab="what";const p={id:T.uid(),name:"New timer",emoji:"⏱️",source:"manual",min:5,label:"",pic:"⏱️",style:"wedge",opts:{}};L.push(p);autoTag(p);cur=p.id;folds.add("m:manual");saveFolds();save();drawAll();$("#nm").select()};
+$("#new").onclick=()=>{edTab="what";const p={id:T.uid(),name:"New timer",emoji:"⏱️",source:"manual",min:5,label:"",pic:"⏱️",style:"wedge",opts:{}};L.push(p);autoTag(p);cur=p.id;folds.add("m:manual");saveFolds();save();edShow(true);drawAll();$("#nm").select()};
 function pubNote(s){const g=T.gh();const el=$("#pub");
  if(s==="busy")el.textContent="⏳ Publishing to every device…";
  else if(s==="ok")el.textContent="✅ Published. Every device gets your timers in a minute or two.";
@@ -556,8 +624,26 @@ document.addEventListener("tdtimer:publish",e=>pubNote(e.detail));
 /* dragging the preview timer sets its minutes: keep it */
 $("#stage").addEventListener("tdtimer:set",()=>{const p=P();if(!p||!live)return;save();drawList();drawEd();updLinks()});
 /* ---------- tap a picture or word in the preview to change it ---------- */
+
+/* ---------- the editor box: open/close, drag by its bar, Smaller, double-tap the bar to put it back ---------- */
+function edBar(t){return `<div class="edbar" title="Drag to move · double-tap to put it back"><span class="grip"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3"/></svg></span><b>${esc(t)}</b><button type="button" data-edmin>${$("#ed").classList.contains("min")?"Bigger":"Smaller"}</button><button type="button" data-edx>Close</button></div>`}
+function edShow(v){document.body.classList.toggle("edopen",v);const b=$("#edOpen");if(b)b.setAttribute("aria-pressed",v);try{localStorage.setItem("vs:edOpen",v?"1":"0")}catch(e){}setTimeout(()=>window.dispatchEvent(new Event("resize")),30)}
+function edPlace(){const E=$("#ed");let ps=null;try{ps=JSON.parse(localStorage.getItem("vs:edPos")||"null")}catch(e){}
+ document.body.classList.toggle("eddock",!(ps&&innerWidth>760));
+ if(ps&&innerWidth>760){E.style.left=Math.max(0,Math.min(innerWidth-120,ps.x))+"px";E.style.top=Math.max(0,Math.min(innerHeight-44,ps.y))+"px";E.style.right="auto"}else{E.style.left="";E.style.top="";E.style.right=""}}
+(function(){const E=$("#ed");let dg=null;
+ try{const o=localStorage.getItem("vs:edOpen");edShow(o===null?innerWidth>1180:o==="1");if(localStorage.getItem("vs:edMin"))E.classList.add("min")}catch(e){edShow(innerWidth>1180)}
+ edPlace();addEventListener("resize",edPlace);
+ $("#edOpen").onclick=()=>edShow(!document.body.classList.contains("edopen"));
+ E.addEventListener("click",e=>{if(e.target.closest("[data-edx]"))edShow(false);
+  else if(e.target.closest("[data-edmin]")){const m=E.classList.toggle("min");e.target.textContent=m?"Bigger":"Smaller";try{localStorage.setItem("vs:edMin",m?"1":"")}catch(x){}}});
+ E.addEventListener("dblclick",e=>{if(!e.target.closest(".edbar")||e.target.closest("button"))return;try{localStorage.removeItem("vs:edPos")}catch(x){}edPlace();window.dispatchEvent(new Event("resize"))});
+ E.addEventListener("pointerdown",e=>{const bar=e.target.closest(".edbar");if(!bar||e.target.closest("button")||innerWidth<=760)return;const r=E.getBoundingClientRect();dg={dx:e.clientX-r.left,dy:e.clientY-r.top,id:e.pointerId};try{bar.setPointerCapture(e.pointerId)}catch(x){}});
+ E.addEventListener("pointermove",e=>{if(!dg||e.pointerId!==dg.id)return;const x=Math.max(0,Math.min(innerWidth-120,e.clientX-dg.dx)),y=Math.max(0,Math.min(innerHeight-44,e.clientY-dg.dy));E.style.left=x+"px";E.style.top=y+"px";E.style.right="auto";document.body.classList.remove("eddock")});
+ const up=e=>{if(!dg)return;dg=null;const r=E.getBoundingClientRect();try{localStorage.setItem("vs:edPos",JSON.stringify({x:Math.round(r.left),y:Math.round(r.top)}))}catch(x){}window.dispatchEvent(new Event("resize"))};
+ E.addEventListener("pointerup",up);E.addEventListener("pointercancel",up)})();
 let edMode=true;document.body.classList.add("edon");
-$("#edMode").onclick=()=>{edMode=!edMode;document.body.classList.toggle("edon",edMode);$("#edMode").setAttribute("aria-pressed",edMode);$("#edMode").textContent="✏️ Tap to edit: "+(edMode?"On":"Off");closePop()};
+$("#edMode").onclick=()=>{edMode=!edMode;document.body.classList.toggle("edon",edMode);$("#edMode").setAttribute("aria-pressed",edMode);closePop()};
 function closePop(){const x=$("#edpop");if(x)x.remove()}
 function partOf(p,k){/* k = segment number on the timer → the thing to edit */
  if(p.source==="manual")return k===0?{get:()=>({what:p.label||"",pic:p.pic||"",min:p.min}),set:(f,v)=>{if(f==="what")p.label=v;else if(f==="pic")p.pic=v;else p.min=Math.max(.25,+v||5)},title:opt("w1")||"First"}
@@ -572,13 +658,13 @@ $("#stage").addEventListener("click",e=>{if(!edMode||Date.now()-(window.__ttDrag
  d.innerHTML=`<div class="row" style="justify-content:space-between"><h3>✏️ ${esc(part.title)}</h3><button class="btn sm gh" data-x aria-label="Close">✕</button></div>
   <div class="row" style="flex-wrap:nowrap;align-items:flex-start"><button class="picb big" data-pp>${v.pic?pic(v.pic):"➕"}<em>${v.pic?"Change":"Add"}</em></button>
   <div style="flex:1;min-width:0"><label class="f">Words<input type="text" data-pw value="${esc(v.what)}"></label>${v.min!==undefined?`<label class="f" style="margin-top:6px">Minutes<input type="number" min="0.25" step="0.25" data-pm value="${esc(v.min)}"></label>`:""}</div></div>
-  <div class="row" style="margin-top:10px;justify-content:flex-end"><button class="btn pri sm" data-x>Done</button></div>`;
+  <div class="row" style="margin-top:10px;justify-content:space-between"><button class="btn sm gh" data-wstyle>Word style</button><button class="btn pri sm" data-x>Done</button></div>`;
  document.body.appendChild(d);const R=t.getBoundingClientRect();d.style.left=Math.max(8,Math.min(innerWidth-296,R.left+R.width/2-140))+"px";d.style.top=Math.max(8,Math.min(innerHeight-d.offsetHeight-8,R.bottom+8))+"px";
  const put=(f,val,full)=>{part.set(f,val);save();refresh(full)};
  d.querySelector("[data-pw]").oninput=e2=>put("what",e2.target.value,false);d.querySelector("[data-pw]").onchange=()=>refresh(true);
  const pm=d.querySelector("[data-pm]");if(pm)pm.onchange=()=>put("min",pm.value,true);
  d.querySelector("[data-pp]").onclick=()=>pick(part.get().what,part.get().pic,val=>{put("pic",val,true);const b=d.querySelector("[data-pp]");if(b)b.innerHTML=(val?pic(val):"➕")+`<em>${val?"Change":"Add"}</em>`});
- d.querySelectorAll("[data-x]").forEach(b=>b.onclick=closePop);d.querySelector("[data-pw]").focus();d.querySelector("[data-pw]").select();
+ d.querySelectorAll("[data-x]").forEach(b=>b.onclick=closePop);d.querySelector("[data-wstyle]").onclick=()=>{closePop();edTab="look";wordsOpen=true;edShow(true);drawEd();const w=$("#edWords");if(w)w.scrollIntoView({block:"start"})};d.querySelector("[data-pw]").focus();d.querySelector("[data-pw]").select();
 },true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop()});
 document.addEventListener("mousedown",e=>{const x=$("#edpop");if(x&&!x.contains(e.target)&&!e.target.closest("#stage [data-ed]")&&!e.target.closest("#tdpk,.tdpk,[class*=tdpk]"))closePop()});
@@ -798,8 +884,12 @@ let curMode="vis",pinOK=false,setMsg="";
 const SHORT={vis:"My visuals",cb:"Choice Boards",sb:"Sensory Break",aac:"Talk (AAC)",th:"My themes",pdf:"PDF Tools"};
 function modeOf(p){return ["vis","cb"].includes(p.id)?p.id:(p.id==="pdf"||(!p.builtin&&p.open==="tab"))?null:"pg:"+p.id}
 function tabName(p){const b=window.VS&&VS.BUILTIN.find(x=>x.id===p.id);return p.builtin&&b&&p.name===b.name?(SHORT[p.id]||p.name):p.name}
+const MICON={vis:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>',cb:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+ sb:'<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>',aac:'<path d="M20.5 12a8.5 8.5 0 0 1-12.3 7.6L3.5 21l1.4-4.6A8.5 8.5 0 1 1 20.5 12z"/>',th:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+ pdf:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',ss:'<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h6"/>'};
+const MICON_X='<path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h4"/>';
 function renderModes(){const P=VSS.pages.filter(p=>p.show);
- $("#modes").innerHTML=P.map(p=>{const m=modeOf(p),lab=`${esc(p.emoji||"📄")} ${esc(tabName(p))}`;return m?`<button data-mode="${esc(m)}" aria-pressed="${curMode===m}">${lab}</button>`:`<a class="modelink" href="${esc(p.url)}" ${p.id==="pdf"?"":'target="_blank" rel="noopener"'}>${lab}</a>`}).join("");
+ $("#modes").innerHTML=P.map(p=>{const m=modeOf(p),lab=`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${MICON[p.id]||MICON_X}</svg><span>${esc(tabName(p))}</span>`;return m?`<button data-mode="${esc(m)}" aria-pressed="${curMode===m}">${lab}</button>`:`<a class="modelink" href="${esc(p.url)}" ${p.id==="pdf"?"":'target="_blank" rel="noopener"'}>${lab}</a>`}).join("");
  document.querySelectorAll("#modes [data-mode]").forEach(b=>b.onclick=()=>setMode(b.dataset.mode))}
 function applyLook(){const t=VS.terms?VS.terms():{};
  $("#vsTitle").textContent=VSS.title||"Visuals Studio";document.title=VSS.title||"Visuals Studio";
@@ -807,7 +897,7 @@ function applyLook(){const t=VS.terms?VS.terms():{};
  const hb=$("#howBtn");if(hb)hb.hidden=VSS.how===false;
  const nh=$("#nameHint");if(nh)nh.innerHTML=`Tap <b>✏️ Rename</b> to give your list a name (${esc(t.hint||"like your room or class")}).`;
  const tf=$("#tagF");if(tf)tf.setAttribute("aria-label",`Show timers for a ${t.person}, ${t.group} or ${t.topic}`);
- const cp=$("#copy");if(cp)cp.textContent="🔗 "+(t.link||"Student link");
+ const cp=$("#copy");if(cp)cp.innerHTML='<svg class="ic" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'+esc(t.link||"Student link");
  renderModes()}
 function pageById(id){return VSS.pages.find(p=>p.id===id)}
 function drawPage(id){const p=pageById(id);if(!p)return;
