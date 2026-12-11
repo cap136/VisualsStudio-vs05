@@ -753,7 +753,7 @@ function mount(el,P0,mo){mo=mo||{};let P=typeof P0==="string"?find(P0):P0;let r=
    const bb=e.target.closest("[data-br]");if(bb){e.stopPropagation();playBreathe(bb.dataset.br);return}
    if(e.target.closest("[data-more]")){e.stopPropagation();playMore();return}if(ctl)act("go")};
   tick(true)};
- const onEnd=(was,nx)=>{const O=opts(P);if(O.chime)chime();if(O.speak)say(nx?"Next, "+nx.what:"All done!")};
+ const onEnd=(was,nx)=>{const O=opts(P);if(O.chime){const id=nx?(O.stepSnd||O.endSnd):O.endSnd;if(window.VSSounds&&id)VSSounds.play(id);else chime()}if(O.speak)say(nx?"Next, "+nx.what:"All done!")};
  const act=a=>{const S=steps(P);
   if(a==="go"){if(r.idx>=S.length){r=newRun()}if(r.at){r.acc=stepElapsed(r);r.at=0}else{r.at=Date.now();if(opts(P).speak&&r.acc===0&&S[r.idx])say(S[r.idx].what)}}
   if(a==="plus"&&r.idx<S.length){r.acc-=60}

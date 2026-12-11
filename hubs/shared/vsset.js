@@ -10,6 +10,7 @@
   var KEY = "vs:settings";
   var BUILTIN = [
     { id: "vis", name: "My visuals", emoji: "🎨", builtin: true },
+    { id: "rot", name: "Rotations", emoji: "🔄", builtin: true },
     { id: "cb", name: "Choice Boards", emoji: "🃏", builtin: true },
     { id: "sb", name: "Visual Sensory Break", emoji: "🌈", builtin: true, url: "../sensory/?embed=1&v=farm16", open: "inside", desc: "Sensory bottle, slime, tray, bin and breathing (bubbles, candles and more: watch and listen, hold to blow, or the microphone). Each one has Pick (ready-made, saved or a surprise), Build and Play." },
     { id: "aac", name: "Talk (AAC)", emoji: "💬", builtin: true, url: "../aac/?embed=1&v=farm16", open: "inside", desc: "Talk with a core-word board. Words stay in the same spots, levels add more, and folders hold more words. Build and print your own boards." },
@@ -36,7 +37,10 @@
     var list = Array.isArray(s.pages) ? s.pages.slice() : [];
     var seen = {};
     list = list.filter(function (p) { if (!p || !p.id || seen[p.id]) return false; seen[p.id] = 1; return true; });
-    BUILTIN.forEach(function (b) { if (!seen[b.id]) list.push({ id: b.id, show: true }); });
+    /* a missing built-in tab goes right after the one before it (so a new tab lands under the main ones, not at the end) */
+    BUILTIN.forEach(function (b, bi) { if (seen[b.id]) return; seen[b.id] = 1; var at = -1;
+      for (var k = bi - 1; k >= 0 && at < 0; k--) { for (var j = 0; j < list.length; j++) if (list[j].id === BUILTIN[k].id) { at = j; break; } }
+      list.splice(at + 1, 0, { id: b.id, show: true }); });
     s.pages = list.map(function (p) {
       var b = BUILTIN.filter(function (x) { return x.id === p.id; })[0];
       var o = Object.assign({}, b || {}, p);
